@@ -56,7 +56,8 @@
 
   /* stats */
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
-  .stat { background: var(--soft); border-radius: 12px; padding: 16px 18px; }
+  .stat { background: var(--soft); border-radius: 12px; padding: 16px 18px; color: inherit; text-decoration: none; }
+  a.stat:hover { background: var(--teal-bg); }
   .stat b { display: block; font-size: 30px; line-height: 1.1; color: var(--navy); font-weight: 600; }
   .stat span { font-size: 14px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
 
@@ -134,7 +135,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#chips">Chips</a>
       <a href="#publications">Publications</a>
-      <a href="#patents">Patents</a>
+      <a href="patents.html">Patents</a>
       <a href="#skills">Skills</a>
       <a href="cv.pdf">CV</a>
     </nav>
@@ -160,7 +161,7 @@
     <div class="stats">
       <div class="stat"><b>3</b><span>ISSCC papers as first author (equal contribution)</span></div>
       <div class="stat"><b>1</b><span>IEEE JSSC paper as first author</span></div>
-      <div class="stat"><b>16</b><span>Patents, incl. 2 pending U.S. applications</span></div>
+      <a class="stat" href="patents.html"><b>16</b><span>Patents, incl. 2 pending U.S. applications →</span></a>
       <div class="stat"><b>NRF</b><span>Ph.D. Fellowship, 2026–2028 (PI)</span></div>
     </div>
   </div>
@@ -249,6 +250,7 @@
           <li>Analog CNN computing device using 1-bit quantization · U.S. Appl. 19/498,217 (pending) · KR 10-2924079</li>
           <li>Plus 14 Korean patents and applications on analog neural-network computing, biosignal processing and gas sensing</li>
         </ul>
+        <a class="more" href="patents.html">View all 16 patents →</a>
       </div>
       <div class="box">
         <h3>Honors &amp; Service</h3>
