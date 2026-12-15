@@ -53,7 +53,10 @@
   .meta { margin: 14px 0 0; font-size: clamp(15px, 0.2vw + 14px, 16px); color: var(--muted); }
   .status { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; padding: 10px 16px; border-radius: 12px; background: var(--teal-bg); color: var(--navy); font-size: clamp(15px, 0.2vw + 14px, 16px); font-weight: 500; max-width: 100%; }
   .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; margin-top: 0.5em; }
-  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 24px; }
+  /* 버튼: 한 줄에 n개씩 같은 너비, 덜 찬 줄은 가운데 정렬 */
+  .actions { --per-row: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+  .actions .btn { flex: 0 0 calc((100% - (var(--per-row) - 1) * 10px) / var(--per-row)); min-width: 0; }
+  @media (max-width: 819px) { .actions { --per-row: 3; } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--navy); text-decoration: none; font-weight: 600; font-size: 15px; background: var(--bg); white-space: nowrap; }
   .btn:hover { border-color: var(--teal); background: var(--soft); }
   .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
@@ -127,8 +130,8 @@
   @media (max-width: 560px) {
     .brand .name { display: none; }
     .top .wrap { gap: 20px; }
-    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .actions .btn.primary { grid-column: 1 / -1; }
+    .actions { --per-row: 2; }
+    .actions .btn.primary { flex-basis: 100%; }
     .status { display: flex; }
     footer .wrap { flex-direction: column; }
   }
