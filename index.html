@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You Jang Pyeon · UNIST</title>
-<meta name="description" content="You Jang Pyeon (Y.J. Pyeon), Ph.D. candidate in Electrical Engineering at UNIST, Circuits and Systems Design Lab.">
-<meta property="og:title" content="You Jang Pyeon · UNIST">
-<meta property="og:description" content="Ph.D. candidate, Electrical Engineering, UNIST · Circuits and Systems Design Lab.">
+<title>You Jang Pyeon · Analog/Mixed-Signal IC Designer</title>
+<meta name="description" content="You Jang Pyeon (Y.J. Pyeon), Ph.D. candidate at UNIST (expected August 2027). Analog/mixed-signal IC designer of low-power analog AI processors for biomedical and multi-sensor edge devices.">
+<meta property="og:title" content="You Jang Pyeon · Analog/Mixed-Signal IC Designer">
+<meta property="og:description" content="Ph.D. candidate (expected August 2027), UNIST · Low-power analog AI processors · 3 ISSCC first-author papers · 16 patents.">
 <meta property="og:url" content="https://yjpyeon.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2325BDC1' d='M50 0L40.4 26.9L14.6 14.6L26.9 40.4L0 50L26.9 59.5L14.6 85.3L40.4 73.1L50 100L59.5 73.1L85.3 85.3L73.1 59.5L100 50L73.1 40.4L85.3 14.6L59.5 26.9Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Noto+Sans+KR:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
 <style>
   :root {
     --navy: #1C2853;
     --teal: #25BDC1;
     --teal-text: #0E7C80;
+    --teal-bg: #E8F7F7;
     --text: #3F4247;
     --muted: #5F636A;
     --line: #E3E6EA;
@@ -24,154 +25,285 @@
     --soft: #F5F7F9;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  .wrap { max-width: 600px; margin: 0 auto; padding: 40px 22px 56px; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; }
+  a { color: var(--teal-text); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
-  /* header */
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 600; font-size: 14px; letter-spacing: 0.4px; }
-  .brand svg { width: 18px; height: 18px; flex: none; }
-  .rule { width: 3px; height: 28px; background: var(--teal); margin: 8px 0 0 7.5px; }
+  /* top bar */
+  .top { border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.94); position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(1.4) blur(6px); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 16px; height: 16px; }
+  .nav { display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a:hover { color: var(--navy); }
 
-  /* identity */
-  h1 { margin: 18px 0 0; color: var(--navy); font-size: 34px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
-  h1 .family { letter-spacing: 1px; }
-  .kr { font-family: 'Noto Sans KR', sans-serif; font-weight: 500; font-size: 16px; color: var(--muted); letter-spacing: 2px; margin-left: 4px; white-space: nowrap; }
-  .cited { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-  .role { margin: 18px 0 0; font-size: 17px; }
-  .role strong { color: var(--navy); font-weight: 600; }
-  .topics { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-  .topics li { font-size: 14px; font-weight: 600; color: var(--teal-text); background: #E8F7F7; border-radius: 999px; padding: 5px 12px; }
+  /* hero */
+  .hero { padding-top: 56px; padding-bottom: 36px; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal-text); margin: 0; }
+  h1 { margin: 10px 0 0; color: var(--navy); font-size: 46px; line-height: 1.1; font-weight: 600; }
+  .lede { margin: 16px 0 0; font-size: 20px; line-height: 1.5; max-width: 720px; color: var(--text); }
+  .meta { margin: 14px 0 0; font-size: 16px; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 16px; border-radius: 12px; background: var(--teal-bg); color: var(--navy); font-size: 16px; font-weight: 500; }
+  .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--navy); text-decoration: none; font-weight: 600; font-size: 15px; background: var(--bg); }
+  .btn:hover { border-color: var(--teal); background: var(--soft); }
+  .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .btn.primary:hover { background: #24336A; }
+  .btn svg { width: 17px; height: 17px; }
 
-  /* links */
-  h2 { margin: 40px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
-  .links { display: grid; gap: 10px; }
-  .link {
-    display: flex; align-items: center; gap: 14px;
-    min-height: 60px; padding: 12px 16px;
-    border: 1px solid var(--line); border-radius: 12px;
-    color: var(--navy); text-decoration: none; background: var(--bg);
-    transition: border-color .15s, background .15s;
-  }
-  .link:hover, .link:focus-visible { border-color: var(--teal); background: var(--soft); }
-  .link:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-  .link .ico { width: 36px; height: 36px; flex: none; border-radius: 9px; background: var(--soft); display: grid; place-items: center; color: var(--navy); }
-  .link .ico svg { width: 19px; height: 19px; }
-  .link .txt { display: flex; flex-direction: column; min-width: 0; }
-  .link .label { font-weight: 600; font-size: 17px; line-height: 1.25; }
-  .link .sub { font-size: 14px; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
-  .link .go { margin-left: auto; color: #9AA0A8; flex: none; }
-  .link.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .link.primary .ico { background: rgba(255,255,255,0.12); color: #fff; }
-  .link.primary .sub { color: #C9D0E0; }
-  .link.primary .go { color: #C9D0E0; }
-  .link.primary:hover, .link.primary:focus-visible { background: #24336A; }
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
+  .stat { background: var(--soft); border-radius: 12px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; color: var(--navy); font-weight: 600; }
+  .stat span { font-size: 14px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+
+  /* sections */
+  section.wrap { padding-top: 56px; padding-bottom: 8px; scroll-margin-top: 40px; }
+  h2 { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+
+  /* chip cards */
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .chip { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
+  .chip .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .venue { font-size: 13px; font-weight: 600; color: var(--teal-text); letter-spacing: .3px; }
+  .chip h3 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--navy); font-weight: 600; }
+  .chip p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .specs { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 14px; }
+  .specs li b { display: block; color: var(--navy); font-size: 15px; font-weight: 600; }
+  .specs li span { color: var(--muted); font-size: 13px; }
+  .role { margin-top: auto !important; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px !important; color: var(--muted); }
+  .role strong { color: var(--text); font-weight: 600; }
+  .pending { font-size: 14px; color: var(--muted); background: var(--soft); border-radius: 8px; padding: 8px 10px; }
+  .links-row { display: flex; gap: 14px; font-size: 14px; font-weight: 600; }
+  .links-row a { text-decoration: none; }
+  .links-row a:hover { text-decoration: underline; }
 
   /* publications */
-  .pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
   .pubs li { padding-left: 14px; border-left: 2px solid var(--line); }
   .pubs .t { color: var(--navy); font-weight: 600; line-height: 1.35; }
   .pubs .a, .pubs .v { font-size: 15px; color: var(--muted); }
   .pubs .me { color: var(--text); font-weight: 600; }
-  .pubs a { color: var(--teal-text); font-size: 15px; font-weight: 600; text-decoration: none; }
-  .pubs a:hover { text-decoration: underline; }
-  .more { display: inline-block; margin-top: 14px; color: var(--teal-text); font-weight: 600; font-size: 15px; text-decoration: none; }
-  .more:hover { text-decoration: underline; }
+  .pubs .tag { font-size: 13px; font-weight: 600; color: var(--teal-text); }
+  .pubs a { font-size: 15px; font-weight: 600; text-decoration: none; }
+  .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .cites { font-size: 13px; color: var(--muted); }
+  .cites::before { content: " · "; }
+  .citesum { margin: 14px 0 0; font-size: 15px; color: var(--text); }
+  .citesum b { color: var(--navy); font-weight: 600; }
+  .citesum small { color: var(--muted); font-size: 13px; }
+  .more { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
 
-  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  /* two-col blocks */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .box { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .box h3 { margin: 0 0 10px; font-size: 17px; color: var(--navy); font-weight: 600; }
+  .box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+  .box li::marker { color: var(--teal); }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .skill { background: var(--soft); border-radius: 12px; padding: 14px 16px; }
+  .skill b { color: var(--navy); font-weight: 600; font-size: 16px; }
+  .skill p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+  footer { margin: 56px 0 0; border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .chips { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols, .skills { grid-template-columns: 1fr; }
+    .nav { display: none; }
+    h1 { font-size: 36px; }
+    .lede { font-size: 18px; }
+    .hero { padding-top: 36px; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
 
-  <div class="brand">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#25BDC1" d="M50 0L40.4 26.9L14.6 14.6L26.9 40.4L0 50L26.9 59.5L14.6 85.3L40.4 73.1L50 100L59.5 73.1L85.3 85.3L73.1 59.5L100 50L73.1 40.4L85.3 14.6L59.5 26.9Z"/></svg>
-    <span>UNIST · Circuits and Systems Design Lab.</span>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#25BDC1" d="M50 0L40.4 26.9L14.6 14.6L26.9 40.4L0 50L26.9 59.5L14.6 85.3L40.4 73.1L50 100L59.5 73.1L85.3 85.3L73.1 59.5L100 50L73.1 40.4L85.3 14.6L59.5 26.9Z"/></svg>
+      You Jang Pyeon
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#chips">Chips</a>
+      <a href="#publications">Publications</a>
+      <a href="#patents">Patents</a>
+      <a href="#skills">Skills</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
   </div>
-  <div class="rule" aria-hidden="true"></div>
+</header>
 
-  <!-- ✏️ 이름·소속 -->
-  <h1>You Jang <span class="family">PYEON</span> <span class="kr" lang="ko">편유장</span></h1>
-  <p class="cited">Cited as Y.J. Pyeon</p>
-  <p class="role"><strong>Ph.D. Candidate</strong>, Electrical Engineering<br>Ulsan National Institute of Science and Technology (UNIST)</p>
-
-  <!-- ✏️ 연구 키워드: 항목을 추가·삭제하려면 <li> 줄을 고치세요 -->
-  <ul class="topics" aria-label="Research interests">
-    <li>Mixed-Signal IC Design</li>
-    <li>Edge-AI Hardware</li>
-  </ul>
-
-  <h2>Links</h2>
-  <div class="links">
-
-    <a class="link primary" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
-      <span class="txt"><span class="label">Google Scholar</span><span class="sub">Publications &amp; citations</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
-    <a class="link" href="https://orcid.org/0009-0000-4388-5468">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10v7M9 7v.01M13 10v7h1.5a3.5 3.5 0 000-7z"/></svg></span>
-      <span class="txt"><span class="label">ORCID</span><span class="sub">0009-0000-4388-5468</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
-    <!-- ✏️ CV: cv.pdf 파일을 저장소에 올린 뒤, 아래 주석 기호( <!- - 와 - -> )를 지우면 버튼이 나타납니다
-    <a class="link" href="cv.pdf">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-      <span class="txt"><span class="label">CV</span><span class="sub">PDF</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-    -->
-
-    <a class="link" href="https://www.linkedin.com/in/yjpyeon/">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></span>
-      <span class="txt"><span class="label">LinkedIn</span><span class="sub">linkedin.com/in/yjpyeon</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
-    <a class="link" href="mailto:pyj4164@unist.ac.kr">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-      <span class="txt"><span class="label">Email</span><span class="sub">pyj4164@unist.ac.kr</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
-    <a class="link" href="yjpyeon.vcf" download>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5M18 8v6M15 11h6"/></svg></span>
-      <span class="txt"><span class="label">Save contact</span><span class="sub">Add to your phone (vCard)</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
-    <a class="link" href="https://csdl.unist.ac.kr">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
-      <span class="txt"><span class="label">Lab website</span><span class="sub">Circuits and Systems Design Lab.</span></span>
-      <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </a>
-
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Analog/Mixed-Signal IC Designer</p>
+    <h1>You Jang Pyeon</h1>
+    <p class="lede">I design low-power, reconfigurable analog AI processors for always-on biomedical and multi-sensor edge devices, from circuit and layout through tape-out, board bring-up and live demonstration.</p>
+    <p class="meta">Ph.D. Candidate, Electrical Engineering · UNIST, Circuits &amp; Systems Design Lab (Advisor: Prof. Jae Joon Kim) · Cited as Y.J. Pyeon</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span>Expected Ph.D. August 2027 · Seeking full-time analog/mixed-signal IC design roles in the U.S.</div>
+    <div class="actions">
+      <a class="btn primary" href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV (PDF)</a>
+      <a class="btn" href="mailto:youjangpyeon@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/yjpyeon/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>LinkedIn</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Google Scholar</a>
+    </div>
   </div>
 
-  <!-- ✏️ 대표 논문: 아래 블록의 주석 기호를 지우고, <li> 하나에 논문 하나씩 채우세요 (3~5편 권장)
-  <h2>Selected Publications</h2>
-  <ol class="pubs">
-    <li>
-      <div class="t">논문 제목</div>
-      <div class="a">A. Author, <span class="me">Y.J. Pyeon</span>, B. Author</div>
-      <div class="v">학회/저널 이름, 연도</div>
-      <a href="https://doi.org/여기에-DOI">DOI</a>
-    </li>
-  </ol>
-  <a class="more" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">All publications on Google Scholar →</a>
-  -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>3</b><span>ISSCC papers as first author (equal contribution)</span></div>
+      <div class="stat"><b>1</b><span>IEEE JSSC paper as first author</span></div>
+      <div class="stat"><b>16</b><span>Patents, incl. 2 pending U.S. applications</span></div>
+      <div class="stat"><b>NRF</b><span>Ph.D. Fellowship, 2026–2028 (PI)</span></div>
+    </div>
+  </div>
 
-  <footer>© 2026 You Jang Pyeon</footer>
+  <!-- ✏️ 칩 카드: ISSCC 2027 칩 수치는 학회(2027-02) 뒤에 넣으세요 -->
+  <section id="chips" class="wrap">
+    <h2>Selected Chips</h2>
+    <div class="chips">
 
+      <article class="chip">
+        <div class="body">
+          <span class="venue">ISSCC 2027 · Paper 12.8 · Accepted</span>
+          <h3>CHARM: Sleep-Stage Reconfigurable Charge-Domain SoC</h3>
+          <p>Charge-domain, reconfigurable analog AI processor for sleep-stage and sleep-event detection from EEG, with stage- and event-triggered stimulation.</p>
+          <p class="pending">Measured results will be posted after the conference (February 2027).</p>
+          <p class="role"><strong>Role:</strong> First author, chip designer and presenter (oral + live demo).</p>
+        </div>
+      </article>
+
+      <article class="chip">
+        <div class="body">
+          <span class="venue">ISSCC 2027 · Paper 12.1 · Accepted</span>
+          <h3>Saliva-Based Chronic Disease Screening SoC</h3>
+          <p>Biomarker interface with an analog multimodal fusion classifier for saliva-based chronic disease screening.</p>
+          <p class="pending">Measured results will be posted after the conference (February 2027).</p>
+          <p class="role"><strong>Role:</strong> Co-first author (live demo).</p>
+        </div>
+      </article>
+
+      <article class="chip">
+        <div class="body">
+          <span class="venue">ISSCC 2024 · JSSC 2025</span>
+          <h3>Reconfigurable Multi-Sensor Patch Interface</h3>
+          <p>Adhesive-interposer patch with on-chip quantized time-domain feature extraction and a charge-sharing BNN classifier.</p>
+          <ul class="specs">
+            <li><b>180 nm</b><span>CMOS, 1.8 V</span></li>
+            <li><b>16.88 mm²</b><span>Active area</span></li>
+            <li><b>2.03 nJ</b><span>Per classification</span></li>
+            <li><b>91% / 92%</b><span>Gas event / arrhythmia</span></li>
+          </ul>
+          <p class="role"><strong>Role:</strong> First author (JSSC); designed the on-chip analog AI engine (normalization, QTD-CNN, BNN).</p>
+          <div class="links-row"><a href="https://doi.org/10.1109/JSSC.2025.3556441">JSSC</a><a href="https://ieeexplore.ieee.org/abstract/document/10454293">ISSCC</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="publications" class="wrap">
+    <h2>Selected Publications</h2>
+    <ol class="pubs">
+      <li>
+        <div class="t">CHARM: A Multi-Layer, Sleep-Stage Reconfigurable Charge-Domain SoC for Stage- and Event-Triggered Theranostic Stimulation</div>
+        <div class="a"><span class="me">Y. J. Pyeon*</span>, Y. Kim*, S. Lee*, S. Lee, S. Cho, J. Hwang, D. S. Keum, Y. G. Kim, H. E. Jeong, J. J. Kim</div>
+        <div class="v">IEEE ISSCC 2027, Paper 12.8 (accepted) · <span class="tag">Oral · Live Demo</span></div>
+      </li>
+      <li>
+        <div class="t">A Saliva-Based Chronic Disease Screening SoC with Biomarker Interface and Analog Multimodal Fusion Classifier</div>
+        <div class="a">Y. Kim*, M. Song*, <span class="me">Y. J. Pyeon*</span>, T. Kim, S. Lee, S. Park, H. Kim, J. Choi, Y. J. Lee, J. J. Kim</div>
+        <div class="v">IEEE ISSCC 2027, Paper 12.1 (accepted) · <span class="tag">Live Demo</span></div>
+      </li>
+      <li>
+        <div class="t">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Quantized Time-Domain Feature Extraction</div>
+        <div class="a"><span class="me">Y. J. Pyeon</span>, J. Cho, G. Choi, J. Yeom, H. Kim, S. Cho, Y. Kim, T. Kim, J.-H. Kwak, W. Cho, W. Jeong, M. W. Kim, Y. Lee, H. Shin, H. E. Jeong, J. J. Kim</div>
+        <div class="v">IEEE Journal of Solid-State Circuits, vol. 60, no. 11, Nov. 2025 · <a href="https://doi.org/10.1109/JSSC.2025.3556441">DOI</a><span class="cites" data-doi="10.1109/jssc.2025.3556441" hidden></span></div>
+      </li>
+      <li>
+        <div class="t">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Application Tunable Time-Domain Feature Extraction</div>
+        <div class="a">J. Cho*, <span class="me">Y. J. Pyeon*</span>, J. Yeom*, H. Kim*, S. Cho, Y. Kim, T. Kim, J.-H. Kwak, G. Choi, Y. Lee, H. Shin, H. E. Jeong, J. J. Kim</div>
+        <div class="v">IEEE ISSCC 2024, Paper 33.7 · <span class="tag">Oral · Live Demo</span> · <a href="https://ieeexplore.ieee.org/abstract/document/10454293">IEEE Xplore</a><span class="cites" data-doi="10.1109/isscc49657.2024.10454293" hidden></span></div>
+      </li>
+    </ol>
+    <p class="note">*Equal contribution</p>
+    <!-- ✏️ 인용수: 페이지가 열릴 때 OpenAlex(ORCID 기준)에서 불러옴. 실패하면 숨김 -->
+    <p class="citesum" id="citesum" hidden></p>
+    <a class="more" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">All publications on Google Scholar →</a>
+  </section>
+
+  <section id="patents" class="wrap">
+    <h2>Patents &amp; Honors</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>16 patents (KR, U.S., JP, PCT)</h3>
+        <ul>
+          <li>On-chip AI model for analog signal analysis (A-TNN computing device) · U.S. Appl. 19/498,195 (pending) · KR 10-2885665</li>
+          <li>Analog CNN computing device using 1-bit quantization · U.S. Appl. 19/498,217 (pending) · KR 10-2924079</li>
+          <li>Plus 14 Korean patents and applications on analog neural-network computing, biosignal processing and gas sensing</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Honors &amp; Service</h3>
+        <ul>
+          <li>NRF Ph.D. Fellowship, National Research Foundation of Korea (2026–2028), Principal Investigator</li>
+          <li>Reviewer, IEEE Transactions on Circuits and Systems II (2026)</li>
+          <li>Lab Manager, Circuits &amp; Systems Design Lab (2025–present)</li>
+          <li>Sergeant, KATUSA, Eighth U.S. Army (2017–2018)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill"><b>IC design &amp; verification</b><p>Cadence Virtuoso (Spectre), Siemens Calibre · analog/mixed-signal AI accelerators, custom SRAM and SAR ADC, post-layout extraction</p></div>
+      <div class="skill"><b>Hardware-aware AI</b><p>Python (PyTorch, TensorFlow), MATLAB · quantized and analog neural networks, real-time signal monitoring</p></div>
+      <div class="skill"><b>Embedded systems</b><p>STM32, Keil · C firmware, BLE 5.0, low-power MCU optimization</p></div>
+      <div class="skill"><b>Board &amp; system bring-up</b><p>Cadence Allegro/OrCAD, Fusion 360 · chip-on-board test, end-to-end device development</p></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 You Jang Pyeon</span>
+    <span><a href="mailto:pyj4164@unist.ac.kr">pyj4164@unist.ac.kr</a> · <a href="mailto:youjangpyeon@gmail.com">youjangpyeon@gmail.com</a> · <a href="https://orcid.org/0009-0000-4388-5468">ORCID</a> · <a href="yjpyeon.vcf" download>Save contact</a> · <a href="https://csdl.unist.ac.kr">Lab</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ORCID = '0009-0000-4388-5468';
+  var api = 'https://api.openalex.org/';
+  function get(path) {
+    return fetch(api + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  get('authors/https://orcid.org/' + ORCID + '?select=cited_by_count,summary_stats').then(function (a) {
+    if (typeof a.cited_by_count !== 'number') return;
+    var el = document.getElementById('citesum');
+    var h = a.summary_stats && a.summary_stats.h_index;
+    el.innerHTML = 'Cited by <b>' + a.cited_by_count + '</b>' + (h ? ' · h-index <b>' + h + '</b>' : '') +
+      ' <small>(source: <a href="https://openalex.org/">OpenAlex</a>, updated automatically)</small>';
+    el.hidden = false;
+  }).catch(function () {});
+  get('works?filter=author.orcid:' + ORCID + '&select=doi,cited_by_count&per_page=100').then(function (d) {
+    var map = {};
+    (d.results || []).forEach(function (w) { if (w.doi) map[w.doi.replace('https://doi.org/', '').toLowerCase()] = w.cited_by_count; });
+    document.querySelectorAll('.cites[data-doi]').forEach(function (s) {
+      var n = map[s.getAttribute('data-doi')];
+      if (n > 0) { s.textContent = 'Cited by ' + n; s.hidden = false; }
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
