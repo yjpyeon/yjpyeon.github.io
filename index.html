@@ -89,14 +89,30 @@
   .links-row a { text-decoration: none; }
   .links-row a:hover { text-decoration: underline; }
 
+  /* tape-outs by year */
+  h2.sub { margin-top: clamp(28px, 4vw, 40px); scroll-margin-top: 70px; }
+  .tl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; }
+  .tl li { display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 6px clamp(12px, 2.4vw, 24px); padding: var(--card-pad); }
+  .tl li + li { border-top: 1px solid var(--line); }
+  .tl .when b { display: block; font-size: clamp(20px, 0.8vw + 16px, 24px); line-height: 1.1; color: var(--navy); font-weight: 600; }
+  .tl .when span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .tl h3 { margin: 0; font-size: clamp(16px, 0.3vw + 15px, 17px); line-height: 1.3; color: var(--navy); font-weight: 600; }
+  .tl .rev { color: var(--muted); font-weight: 500; }
+  .tl .pubref { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--teal-text); }
+  .tl p { margin: 6px 0 0; font-size: clamp(14px, 0.2vw + 13px, 15px); line-height: 1.5; }
+
   /* publications */
   .pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(14px, 2vw, 18px); }
   .pubs li { padding-left: clamp(10px, 1.6vw, 14px); border-left: 2px solid var(--line); }
   .pubs .t { color: var(--navy); font-weight: 600; line-height: 1.35; }
   .pubs .a, .pubs .v { font-size: clamp(14px, 0.2vw + 13px, 15px); color: var(--muted); }
   .pubs .me { color: var(--text); font-weight: 600; }
-  .pubs .tag { font-size: 13px; font-weight: 600; color: var(--teal-text); }
+  .pubs .tag { font-size: 13px; font-weight: 600; color: var(--teal-text); white-space: nowrap; }
   .pubs a { font-size: clamp(14px, 0.2vw + 13px, 15px); font-weight: 600; text-decoration: none; }
+  .pubhead { margin: clamp(16px, 2.4vw, 22px) 0 10px; font-size: 16px; color: var(--navy); font-weight: 600; }
+  h2 + .pubhead { margin-top: 0; }
+  .pubs .t a { color: var(--navy); font-size: inherit; text-decoration: none; }
+  .pubs .t a:hover { color: var(--teal-text); text-decoration: underline; }
   .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
   .cites { font-size: 13px; color: var(--muted); white-space: nowrap; }
   .cites::before { content: " · "; }
@@ -131,6 +147,9 @@
     .actions { --per-row: 2; }
     .actions .btn.primary { flex-basis: 100%; }
     .status { display: flex; }
+    .tl li { grid-template-columns: 1fr; }
+    .tl .when { display: flex; align-items: baseline; gap: 10px; }
+    .tl .when span { margin-top: 0; }
     footer .wrap { flex-direction: column; }
   }
 </style>
@@ -145,6 +164,7 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#chips">Chips</a>
+      <a href="gallery.html">Gallery</a>
       <a href="#publications">Publications</a>
       <a href="patents.html">Patents</a>
       <a href="#skills">Skills</a>
@@ -178,7 +198,6 @@
     </div>
   </div>
 
-  <!-- ✏️ 칩 카드: ISSCC 2027 칩 수치는 학회(2027-02) 뒤에 넣으세요 -->
   <section id="chips" class="wrap">
     <h2>Selected Chips</h2>
     <div class="chips">
@@ -188,7 +207,12 @@
           <span class="venue">ISSCC 2027 · Paper 12.8 · Accepted</span>
           <h3>CHARM: Sleep-Stage Reconfigurable Charge-Domain SoC</h3>
           <p>Charge-domain, reconfigurable analog AI processor for sleep-stage and sleep-event detection from EEG, with stage- and event-triggered stimulation.</p>
-          <p class="pending">Measured results will be posted after the conference (February 2027).</p>
+          <ul class="specs">
+            <li><b>80 nm</b><span>CMOS, 1.5 V</span></li>
+            <li><b>2.58 mm²</b><span>Active area</span></li>
+            <li><b>218 nW</b><span>Overnight compute power</span></li>
+            <li><b>91.4%</b><span>7-h overnight accuracy</span></li>
+          </ul>
           <p class="role"><strong>Role:</strong> First author, chip designer and presenter (oral + live demo).</p>
         </div>
       </article>
@@ -198,8 +222,13 @@
           <span class="venue">ISSCC 2027 · Paper 12.1 · Accepted</span>
           <h3>Saliva-Based Chronic Disease Screening SoC</h3>
           <p>Biomarker interface with an analog multimodal fusion classifier for saliva-based chronic disease screening.</p>
-          <p class="pending">Measured results will be posted after the conference (February 2027).</p>
-          <p class="role"><strong>Role:</strong> Co-first author (live demo).</p>
+          <ul class="specs">
+            <li><b>180 nm</b><span>CMOS, 1.8 V</span></li>
+            <li><b>4.68 mm²</b><span>Active area</span></li>
+            <li><b>198.7 nJ</b><span>Per classification</span></li>
+            <li><b>84.2% / 95.5%</b><span>Diabetes / 3-stage CKD</span></li>
+          </ul>
+          <p class="role"><strong>Role:</strong> Co-first author (live demo); debugged the first silicon and led the revision.</p>
         </div>
       </article>
 
@@ -220,10 +249,65 @@
       </article>
 
     </div>
+
+    <!-- ✏️ 연도별 테이프아웃: 근거는 40_CAREER\chip_photos\README.md, docs\resume_facts_261215.md 5c -->
+    <h2 id="tapeouts" class="sub">Tape-outs by Year</h2>
+    <ol class="tl">
+      <li>
+        <div class="when"><b>2026</b><span>Mar · TSMC 180&nbsp;nm</span></div>
+        <div class="what">
+          <h3>Analog Multimodal Fusion Classifier <span class="rev">(revision)</span></h3>
+          <p class="pubref">ISSCC 2027, Paper 12.1</p>
+          <p>Revision of the February 2025 first silicon. Found the first-silicon failures through post-layout debugging, led the fixes and took part in layout. On the first silicon: architecture, software-level verification and the second-layer feature extractor.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><b>2025</b><span>Aug · Samsung 80&nbsp;nm</span></div>
+        <div class="what">
+          <h3>Charge-Domain Analog TCN Classifier (CHARM)</h3>
+          <p class="pubref">ISSCC 2027, Paper 12.8</p>
+          <p>Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><b>2024</b><span>Jan · TSMC 180&nbsp;nm</span></div>
+        <div class="what">
+          <h3>Analog MD-CNN + BNN/TNN Classifier</h3>
+          <p class="pubref">CICC 2025 · IEEE JSSC 2026 · IEEE TCSI 2025</p>
+          <p>Architecture, software-level verification and classifier design, plus a custom SRAM and the core switches.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><b>2023</b><span>Apr · Samsung 80&nbsp;nm</span></div>
+        <div class="what">
+          <h3>12-bit SAR ADC</h3>
+          <p class="pubref">Process IP set-up chip</p>
+          <p>Designed and verified the ADC from schematic through silicon measurement.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><b>2023</b><span>Mar · TSMC 180&nbsp;nm</span></div>
+        <div class="what">
+          <h3>Analog QTD-CNN + BNN Classifier</h3>
+          <p class="pubref">ISSCC 2024 · IEEE JSSC 2025 · IEEE Sensors J. 2025</p>
+          <p>Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><b>2022</b><span>Jul · TSMC 180&nbsp;nm</span></div>
+        <div class="what">
+          <h3>Two-Step RDAC Gas-Sensor ROIC</h3>
+          <p class="pubref">IEEE Sensors J. 2024</p>
+          <p>Mid-range resistance readout (schematic, simulation, layout and test plan) and the GAN-based software model on the MCU.</p>
+        </div>
+      </li>
+    </ol>
+    <a class="more" href="gallery.html">View die photos in the chip gallery&nbsp;→</a>
   </section>
 
   <section id="publications" class="wrap">
     <h2>Selected Publications</h2>
+    <h3 class="pubhead">Papers</h3>
     <ol class="pubs">
       <li>
         <div class="t">CHARM: A Multi-Layer, Sleep-Stage Reconfigurable Charge-Domain SoC for Stage- and Event-Triggered Theranostic Stimulation</div>
@@ -236,43 +320,45 @@
         <div class="v">IEEE ISSCC 2027, Paper 12.1 (accepted) · <span class="tag">Live Demo</span></div>
       </li>
       <li>
-        <div class="t">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Quantized Time-Domain Feature Extraction</div>
+        <div class="t"><a href="https://doi.org/10.1109/JSSC.2025.3556441">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Quantized Time-Domain Feature Extraction</a></div>
         <div class="a"><span class="me">Y.&nbsp;J.&nbsp;Pyeon</span>, J.&nbsp;Cho, G.&nbsp;Choi, J.&nbsp;Yeom, H.&nbsp;Kim, S.&nbsp;Cho, Y.&nbsp;Kim, T.&nbsp;Kim, J.-H.&nbsp;Kwak, W.&nbsp;Cho, W.&nbsp;Jeong, M.&nbsp;W.&nbsp;Kim, Y.&nbsp;Lee, H.&nbsp;Shin, H.&nbsp;E.&nbsp;Jeong, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE Journal of Solid-State Circuits, vol. 60, no. 11, Nov. 2025 · <a href="https://doi.org/10.1109/JSSC.2025.3556441">DOI</a><span class="cites" data-doi="10.1109/jssc.2025.3556441" hidden></span></div>
+        <div class="v">IEEE Journal of Solid-State Circuits, vol. 60, no. 11, Nov. 2025<span class="cites" data-doi="10.1109/jssc.2025.3556441" hidden></span></div>
       </li>
       <li>
-        <div class="t">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Application Tunable Time-Domain Feature Extraction</div>
+        <div class="t"><a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Application Tunable Time-Domain Feature Extraction</a></div>
         <div class="a">J.&nbsp;Cho*, <span class="me">Y.&nbsp;J.&nbsp;Pyeon*</span>, J.&nbsp;Yeom*, H.&nbsp;Kim*, S.&nbsp;Cho, Y.&nbsp;Kim, T.&nbsp;Kim, J.-H.&nbsp;Kwak, G.&nbsp;Choi, Y.&nbsp;Lee, H.&nbsp;Shin, H.&nbsp;E.&nbsp;Jeong, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE ISSCC 2024, Paper 33.7 · <span class="tag">Oral · Live Demo</span> · <a href="https://ieeexplore.ieee.org/abstract/document/10454293">IEEE Xplore</a><span class="cites" data-doi="10.1109/isscc49657.2024.10454293" hidden></span></div>
+        <div class="v">IEEE ISSCC 2024, Paper 33.7 · <span class="tag">Oral · Live Demo</span><span class="cites" data-doi="10.1109/isscc49657.2024.10454293" hidden></span></div>
       </li>
     </ol>
-    <p class="note">*Equal contribution</p>
+    <p class="note">*Equal contribution · ISSCC 2027 papers will be linked when published.</p>
+
     <!-- ✏️ 인용수: 페이지가 열릴 때 OpenAlex(ORCID 기준)에서 불러옴. 실패하면 숨김 -->
     <p class="citesum" id="citesum" hidden></p>
-    <a class="more" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">All publications on Google Scholar →</a>
+    <a class="more" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">All papers on Google Scholar&nbsp;→</a>
+
+    <h3 class="pubhead" id="patent-list">Patents</h3>
+    <ol class="pubs">
+      <li>
+        <div class="t"><a href="patents.html#p01">On-Chip AI Model for Analog Signal Analysis, the Analog Input Pseudo Ternary Weight Network (A-TNN) Computing Device</a></div>
+        <div class="v">U.S. Appl. 19/498,195 (pending) · KR 10-2885665 (granted) · JP and PCT pending</div>
+      </li>
+      <li>
+        <div class="t"><a href="patents.html#p02">Analog CNN Computing Device for Accuracy Improvement Using 1-bit Quantization</a></div>
+        <div class="v">U.S. Appl. 19/498,217 (pending) · KR 10-2924079 (granted) · PCT pending</div>
+      </li>
+    </ol>
+    <a class="more" href="patents.html">All 16 patents (9 granted in Korea, 2 pending U.S., 7 pending Korea)&nbsp;→</a>
   </section>
 
-  <section id="patents" class="wrap">
-    <h2>Patents &amp; Honors</h2>
-    <div class="cols">
-      <div class="box">
-        <h3>16 patents (KR, U.S., JP, PCT)</h3>
-        <ul>
-          <li>On-chip AI model for analog signal analysis (A-TNN computing device) · U.S. Appl. 19/498,195 (pending) · KR 10-2885665</li>
-          <li>Analog CNN computing device using 1-bit quantization · U.S. Appl. 19/498,217 (pending) · KR 10-2924079</li>
-          <li>Plus 14 Korean patents and applications on analog neural-network computing, biosignal processing and gas sensing</li>
-        </ul>
-        <a class="more" href="patents.html">View all 16 patents →</a>
-      </div>
-      <div class="box">
-        <h3>Honors &amp; Service</h3>
-        <ul>
-          <li>NRF Ph.D. Fellowship, National Research Foundation of Korea (2026–2028), Principal Investigator</li>
-          <li>Reviewer, IEEE Transactions on Circuits and Systems II (2026)</li>
-          <li>Lab Manager, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab</a> (2025–present)</li>
-          <li>Sergeant, KATUSA, Eighth U.S. Army (2017–2018)</li>
-        </ul>
-      </div>
+  <section id="honors" class="wrap">
+    <h2>Honors &amp; Service</h2>
+    <div class="box">
+      <ul>
+        <li>NRF Ph.D. Fellowship, National Research Foundation of Korea (2026–2028), Principal Investigator</li>
+        <li>Reviewer, IEEE Transactions on Circuits and Systems II (2026)</li>
+        <li>Lab Manager, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab</a> (2025–present)</li>
+        <li>Sergeant, KATUSA, Eighth U.S. Army (2017–2018)</li>
+      </ul>
     </div>
   </section>
 

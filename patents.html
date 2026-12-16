@@ -31,7 +31,7 @@
   section.wrap { padding-top: clamp(28px, 5vw, 40px); }
   h2 { margin: 0 0 clamp(10px, 2vw, 14px); font-size: clamp(13px, 0.2vw + 12px, 14px); font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
   ol.pat { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(8px, 1.6vw, 12px); }
-  .pat li { border: 1px solid var(--line); border-radius: 12px; padding: var(--card-pad); display: grid; grid-template-columns: clamp(26px, 4vw, 40px) minmax(0, 1fr); gap: 4px clamp(8px, 1.6vw, 12px); }
+  .pat li { scroll-margin-top: 72px; border: 1px solid var(--line); border-radius: 12px; padding: var(--card-pad); display: grid; grid-template-columns: clamp(26px, 4vw, 40px) minmax(0, 1fr); gap: 4px clamp(8px, 1.6vw, 12px); }
   .pat .n { grid-row: span 2; color: var(--teal-text); font-weight: 600; font-size: 15px; padding-top: 1px; }
   .pat .t { color: var(--navy); font-weight: 600; line-height: 1.35; }
   .pat .d { font-size: clamp(14px, 0.2vw + 13px, 15px); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
@@ -59,7 +59,7 @@
       <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#25BDC1" d="M50 0L40.4 26.9L14.6 14.6L26.9 40.4L0 50L26.9 59.5L14.6 85.3L40.4 73.1L50 100L59.5 73.1L85.3 85.3L73.1 59.5L100 50L73.1 40.4L85.3 14.6L59.5 26.9Z"/></svg>
       You Jang Pyeon
     </a>
-    <a class="back" href="./#patents">← Back to main page</a>
+    <a class="back" href="./#patent-list">← Back to main page</a>
   </div>
 </header>
 
@@ -79,12 +79,12 @@
   <section class="wrap" id="us">
     <h2>With U.S. applications</h2>
     <ol class="pat">
-      <li>
+      <li id="p01">
         <span class="n">01</span>
         <div class="t">On-Chip AI Model for Analog Signal Analysis, the Analog Input Pseudo Ternary Weight Network (A-TNN) Computing Device</div>
         <div class="d"><span class="it"><span class="badge us">U.S. pending</span>U.S. Appl. 19/498,195</span><span class="it"><span class="badge g">KR granted</span>KR 10-2885665 (11/2025)</span><span class="it">Also pending: JP 2026-553443, PCT/KR2024/015788</span></div>
       </li>
-      <li>
+      <li id="p02">
         <span class="n">02</span>
         <div class="t">Analog CNN Computing Device for Accuracy Improvement Using 1-bit Quantization</div>
         <div class="d"><span class="it"><span class="badge us">U.S. pending</span>U.S. Appl. 19/498,217</span><span class="it"><span class="badge g">KR granted</span>KR 10-2924079 (02/2026)</span><span class="it">Also pending: PCT/KR2024/000810</span></div>
