@@ -61,70 +61,26 @@
   .btn.primary:hover { background: #24336A; }
   .btn svg { width: 17px; height: 17px; flex: none; }
 
-  /* stats */
-  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 12px); margin: 8px 0 0; }
-  .stat { background: var(--soft); border-radius: 12px; padding: var(--card-pad); color: inherit; text-decoration: none; }
-  a.stat:hover { background: var(--teal-bg); }
-  .stat b { display: block; font-size: clamp(24px, 1.6vw + 18px, 30px); line-height: 1.1; color: var(--navy); font-weight: 600; }
-  .stat span { font-size: clamp(13px, 0.2vw + 12px, 14px); color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
-
   /* sections */
   section.wrap { padding-top: var(--section); padding-bottom: 8px; scroll-margin-top: 40px; }
   h2 { margin: 0 0 clamp(12px, 2vw, 18px); font-size: clamp(13px, 0.2vw + 12px, 14px); font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
 
-  /* chip cards */
-  .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(12px, 2vw, 16px); }
-  .chip { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); }
-  .chip .body { padding: var(--card-pad); display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .venue { font-size: 13px; font-weight: 600; color: var(--teal-text); letter-spacing: .3px; }
-  .chip h3 { margin: 0; font-size: clamp(17px, 0.4vw + 15px, 18px); line-height: 1.3; color: var(--navy); font-weight: 600; }
-  .chip p { margin: 0; font-size: 15px; line-height: 1.5; }
-  .specs { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px 12px; font-size: 14px; }
-  .specs li b { display: block; color: var(--navy); font-size: 15px; font-weight: 600; }
-  .specs li span { color: var(--muted); font-size: 13px; }
-  .role { margin-top: auto !important; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px !important; color: var(--muted); }
-  .role strong { color: var(--text); font-weight: 600; }
-  .pending { font-size: 14px; color: var(--muted); background: var(--soft); border-radius: 8px; padding: 8px 10px; }
-  .links-row { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 600; }
-  .links-row a { text-decoration: none; }
-  .links-row a:hover { text-decoration: underline; }
-
-  /* tape-outs by year */
-  h2.sub { margin-top: clamp(28px, 4vw, 40px); scroll-margin-top: 70px; }
-  .tl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; }
-  .tl li { display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 6px clamp(12px, 2.4vw, 24px); padding: var(--card-pad); }
-  .tl li + li { border-top: 1px solid var(--line); }
-  .tl .when b { display: block; font-size: clamp(20px, 0.8vw + 16px, 24px); line-height: 1.1; color: var(--navy); font-weight: 600; }
-  .tl .when span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
-  .tl h3 { margin: 0; font-size: clamp(16px, 0.3vw + 15px, 17px); line-height: 1.3; color: var(--navy); font-weight: 600; }
-  .tl .rev { color: var(--muted); font-weight: 500; }
-  .tl .pubref a { color: inherit; text-decoration: none; }
-  .tl .pubref a:hover { text-decoration: underline; }
-  .tl .pubref { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--teal-text); }
-  .tl p { margin: 6px 0 0; font-size: clamp(14px, 0.2vw + 13px, 15px); line-height: 1.5; }
-
-  /* publications */
-  .pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(14px, 2vw, 18px); }
-  .pubs li { padding-left: clamp(10px, 1.6vw, 14px); border-left: 2px solid var(--line); }
-  .pubs .t { color: var(--navy); font-weight: 600; line-height: 1.35; }
-  .pubs .a, .pubs .v { font-size: clamp(14px, 0.2vw + 13px, 15px); color: var(--muted); }
-  .pubs .me { color: var(--text); font-weight: 600; }
-  .pubs .tag { font-size: 13px; font-weight: 600; color: var(--teal-text); white-space: nowrap; }
-  .pubs a { font-size: clamp(14px, 0.2vw + 13px, 15px); font-weight: 600; text-decoration: none; }
-  .pubhead { margin: clamp(16px, 2.4vw, 22px) 0 10px; font-size: 16px; color: var(--navy); font-weight: 600; }
-  h2 + .pubhead { margin-top: 0; }
-  .pubs .t a { color: var(--navy); font-size: inherit; text-decoration: none; }
-  .pubs .t a:hover { color: var(--teal-text); text-decoration: underline; }
-  .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
-  .cites { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .cites::before { content: " · "; }
-  .citesum { margin: 14px 0 0; font-size: 15px; color: var(--text); }
-  .citesum b { color: var(--navy); font-weight: 600; }
-  .citesum small { color: var(--muted); font-size: 13px; }
-  .more { display: inline-block; margin-top: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  /* highlights: one card per sub-page */
+  .hl { display: grid; grid-template-columns: 1fr; gap: clamp(12px, 2vw, 16px); }
+  .card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--bg); transition: border-color .15s; }
+  .card:hover { border-color: var(--teal); }
+  @media (min-width: 720px) { .hl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card .pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #101626; }
+  .card .body { padding: var(--card-pad); display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card .k { font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal-text); }
+  .card .big { color: var(--navy); font-size: clamp(22px, 1vw + 18px, 26px); line-height: 1.15; font-weight: 600; }
+  .card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+  .card li::marker { color: var(--teal); }
+  .card li b { color: var(--navy); font-weight: 600; }
+  .card .go { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 15px; color: var(--teal-text); }
+  .card:hover .go { text-decoration: underline; }
 
   /* two-col blocks */
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(12px, 2vw, 16px); }
   .box { border: 1px solid var(--line); border-radius: 14px; padding: var(--card-pad); }
   .box h3 { margin: 0 0 10px; font-size: 17px; color: var(--navy); font-weight: 600; }
   .box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: clamp(14px, 0.2vw + 13px, 15px); }
@@ -138,9 +94,6 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
   footer a { text-decoration: none; font-weight: 600; }
 
-  @media (min-width: 720px) {
-    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
 
   /* phones */
   @media (max-width: 560px) {
@@ -149,9 +102,6 @@
     .actions { --per-row: 2; }
     .actions .btn.primary { flex-basis: 100%; }
     .status { display: flex; }
-    .tl li { grid-template-columns: 1fr; }
-    .tl .when { display: flex; align-items: baseline; gap: 10px; }
-    .tl .when span { margin-top: 0; }
     footer .wrap { flex-direction: column; }
   }
 </style>
@@ -165,9 +115,8 @@
       <span class="name">You Jang Pyeon</span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#chips">Chips</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="#publications">Publications</a>
+      <a href="chips.html">Chips</a>
+      <a href="publications.html">Publications</a>
       <a href="patents.html">Patents</a>
       <a href="#skills">Skills</a>
       <a href="cv.pdf">CV</a>
@@ -191,165 +140,49 @@
     </div>
   </div>
 
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>3</b><span>ISSCC papers as first author (equal contribution)</span></div>
-      <div class="stat"><b>1</b><span>IEEE JSSC paper as first author</span></div>
-      <a class="stat" href="patents.html"><b>16</b><span>Patents, incl. 2 pending U.S. applications&nbsp;→</span></a>
-      <div class="stat"><b>NRF</b><span>Ph.D. Fellowship, 2026–2028 (PI)</span></div>
+  <section id="highlights" class="wrap">
+    <!-- ✏️ 요약 카드: 자세한 내용은 chips.html, publications.html, patents.html. 숫자를 바꾸면 해당 페이지도 함께 고치세요 -->
+    <h2>Highlights</h2>
+    <div class="hl">
+      <a class="card" href="chips.html">
+        <img class="pic" src="img/2025_08_C3_blocks.jpg" width="1600" height="1063" alt="Die photo of the CHARM chip">
+        <div class="body">
+          <span class="k">Chips</span>
+          <span class="big">6 tape-outs, 2022–2026</span>
+          <ul>
+            <li><b>CHARM</b> (ISSCC 2027): 218 nW overnight compute, 91.4% sleep-stage accuracy</li>
+            <li><b>Saliva SoC</b> (ISSCC 2027): 198.7 nJ per classification</li>
+            <li>TSMC 180 nm and Samsung 80 nm</li>
+          </ul>
+          <span class="go">Die photos and figures&nbsp;→</span>
+        </div>
+      </a>
+      <a class="card" href="publications.html">
+        <img class="pic" src="img/fig/2023_03_system.jpg" width="601" height="474" alt="Overview figure of the ISSCC 2024 multi-sensor patch interface">
+        <div class="body">
+          <span class="k">Publications</span>
+          <span class="big">3 ISSCC · 2 IEEE JSSC</span>
+          <ul>
+            <li><b>ISSCC 2027</b> 12.8, first author (oral, live demo)</li>
+            <li><b>IEEE JSSC 2025</b>, first author</li>
+            <li>10 papers in total<span class="cites-total" hidden></span></li>
+          </ul>
+          <span class="go">All publications&nbsp;→</span>
+        </div>
+      </a>
+      <a class="card" href="patents.html">
+        <img class="pic" src="img/2024_01_PAT_blocks.jpg" width="1600" height="1021" alt="Die photo of the chip that uses the A-TNN classifier">
+        <div class="body">
+          <span class="k">Patents</span>
+          <span class="big">16 patents</span>
+          <ul>
+            <li><b>2 pending U.S.</b> applications on analog neural-network computing</li>
+            <li><b>9 granted</b> in Korea</li>
+          </ul>
+          <span class="go">All patents&nbsp;→</span>
+        </div>
+      </a>
     </div>
-  </div>
-
-  <section id="chips" class="wrap">
-    <h2>Selected Chips</h2>
-    <div class="chips">
-
-      <article class="chip">
-        <div class="body">
-          <span class="venue">ISSCC 2027 · Paper 12.8 · Accepted</span>
-          <h3>CHARM: Sleep-Stage Reconfigurable Charge-Domain SoC</h3>
-          <p>Charge-domain, reconfigurable analog AI processor for sleep-stage and sleep-event detection from EEG, with stage- and event-triggered stimulation.</p>
-          <ul class="specs">
-            <li><b>80 nm</b><span>CMOS, 1.5 V</span></li>
-            <li><b>2.58 mm²</b><span>Active area</span></li>
-            <li><b>218 nW</b><span>Overnight compute power</span></li>
-            <li><b>91.4%</b><span>7-h overnight accuracy</span></li>
-          </ul>
-          <p class="role"><strong>Role:</strong> First author, chip designer and presenter (oral + live demo).</p>
-        </div>
-      </article>
-
-      <article class="chip">
-        <div class="body">
-          <span class="venue">ISSCC 2027 · Paper 12.1 · Accepted</span>
-          <h3>Saliva-Based Chronic Disease Screening SoC</h3>
-          <p>Biomarker interface with an analog multimodal fusion classifier for saliva-based chronic disease screening.</p>
-          <ul class="specs">
-            <li><b>180 nm</b><span>CMOS, 1.8 V</span></li>
-            <li><b>4.68 mm²</b><span>Active area</span></li>
-            <li><b>198.7 nJ</b><span>Per classification</span></li>
-            <li><b>84.2% / 95.5%</b><span>Diabetes / 3-stage CKD</span></li>
-          </ul>
-          <p class="role"><strong>Role:</strong> Co-first author (live demo); debugged the first silicon and led the revision.</p>
-        </div>
-      </article>
-
-      <article class="chip">
-        <div class="body">
-          <span class="venue">ISSCC 2024 · JSSC 2025</span>
-          <h3>Reconfigurable Multi-Sensor Patch Interface</h3>
-          <p>Adhesive-interposer patch with on-chip quantized time-domain feature extraction and a charge-sharing BNN classifier.</p>
-          <ul class="specs">
-            <li><b>180 nm</b><span>CMOS, 1.8 V</span></li>
-            <li><b>16.88 mm²</b><span>Active area</span></li>
-            <li><b>2.03 nJ</b><span>Per classification</span></li>
-            <li><b>91% / 92%</b><span>Gas event / arrhythmia</span></li>
-          </ul>
-          <p class="role"><strong>Role:</strong> First author (JSSC); designed the on-chip analog AI engine (normalization, QTD-CNN, BNN).</p>
-          <div class="links-row"><a href="https://doi.org/10.1109/JSSC.2025.3556441">JSSC</a><a href="https://ieeexplore.ieee.org/abstract/document/10454293">ISSCC</a></div>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- ✏️ 연도별 테이프아웃: 근거는 40_CAREER\chip_photos\README.md, docs\resume_facts_261215.md 5c -->
-    <h2 id="tapeouts" class="sub">Tape-outs by Year</h2>
-    <ol class="tl">
-      <li>
-        <div class="when"><b>2026</b><span>Mar · TSMC 180&nbsp;nm</span></div>
-        <div class="what">
-          <h3>Analog Multimodal Fusion Classifier <span class="rev">(revision)</span></h3>
-          <p class="pubref"><a href="#publications">ISSCC 2027, Paper 12.1</a></p>
-          <p>Revision of the February 2025 first silicon. Found the first-silicon failures through post-layout debugging, led the fixes and took part in layout. On the first silicon: architecture, software-level verification and the second-layer feature extractor.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when"><b>2025</b><span>Aug · Samsung 80&nbsp;nm</span></div>
-        <div class="what">
-          <h3>Charge-Domain Multi-Layer Convolution FEx + Classifier (CHARM)</h3>
-          <p class="pubref"><a href="#publications">ISSCC 2027, Paper 12.8</a></p>
-          <p>Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when"><b>2024</b><span>Jan · TSMC 180&nbsp;nm</span></div>
-        <div class="what">
-          <h3>Analog MD-CNN + BNN/TNN Classifier</h3>
-          <p class="pubref"><a href="https://doi.org/10.1109/CICC63670.2025.10982934">CICC 2025</a> · <a href="https://doi.org/10.1109/JSSC.2025.3642332">IEEE JSSC 2026</a> · <a href="https://doi.org/10.1109/TCSI.2025.3547720">IEEE TCSI 2025</a></p>
-          <p>Architecture, software-level verification and classifier design, plus a custom SRAM and the core switches.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when"><b>2023</b><span>Apr · Samsung 80&nbsp;nm</span></div>
-        <div class="what">
-          <h3>12-bit SAR ADC</h3>
-          <p class="pubref">Process IP set-up chip</p>
-          <p>Designed and verified the ADC from schematic through silicon measurement.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when"><b>2023</b><span>Mar · TSMC 180&nbsp;nm</span></div>
-        <div class="what">
-          <h3>Analog QTD-CNN + BNN Classifier</h3>
-          <p class="pubref"><a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">ISSCC 2024</a> · <a href="https://doi.org/10.1109/JSSC.2025.3556441">IEEE JSSC 2025</a> · <a href="https://doi.org/10.1109/JSEN.2025.3586060">IEEE Sensors J. 2025</a></p>
-          <p>Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
-        </div>
-      </li>
-      <li>
-        <div class="when"><b>2022</b><span>Jul · TSMC 180&nbsp;nm</span></div>
-        <div class="what">
-          <h3>Two-Step RDAC Gas-Sensor ROIC</h3>
-          <p class="pubref"><a href="https://doi.org/10.1109/JSEN.2024.3374358">IEEE Sensors J. 2024</a></p>
-          <p>Mid-range resistance readout (schematic, simulation, layout and test plan) and the GAN-based software model on the MCU.</p>
-        </div>
-      </li>
-    </ol>
-    <a class="more" href="gallery.html">View die photos in the chip gallery&nbsp;→</a>
-  </section>
-
-  <section id="publications" class="wrap">
-    <h2>Selected Publications</h2>
-    <h3 class="pubhead">Papers</h3>
-    <ol class="pubs">
-      <li>
-        <div class="t">CHARM: A Multi-Layer, Sleep-Stage Reconfigurable Charge-Domain SoC for Stage- and Event-Triggered Theranostic Stimulation</div>
-        <div class="a"><span class="me">Y.&nbsp;J.&nbsp;Pyeon*</span>, Y.&nbsp;Kim*, S.&nbsp;Lee*, S.&nbsp;Lee, S.&nbsp;Cho, J.&nbsp;Hwang, D.&nbsp;S.&nbsp;Keum, Y.&nbsp;G.&nbsp;Kim, H.&nbsp;E.&nbsp;Jeong, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE ISSCC 2027, Paper 12.8 (accepted) · <span class="tag">Oral · Live Demo</span></div>
-      </li>
-      <li>
-        <div class="t">A Saliva-Based Chronic Disease Screening SoC with Biomarker Interface and Analog Multimodal Fusion Classifier</div>
-        <div class="a">Y.&nbsp;Kim*, M.&nbsp;Song*, <span class="me">Y.&nbsp;J.&nbsp;Pyeon*</span>, T.&nbsp;Kim, S.&nbsp;Lee, S.&nbsp;Park, H.&nbsp;Kim, J.&nbsp;Choi, Y.&nbsp;J.&nbsp;Lee, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE ISSCC 2027, Paper 12.1 (accepted) · <span class="tag">Live Demo</span></div>
-      </li>
-      <li>
-        <div class="t"><a href="https://doi.org/10.1109/JSSC.2025.3556441">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Quantized Time-Domain Feature Extraction</a></div>
-        <div class="a"><span class="me">Y.&nbsp;J.&nbsp;Pyeon</span>, J.&nbsp;Cho, G.&nbsp;Choi, J.&nbsp;Yeom, H.&nbsp;Kim, S.&nbsp;Cho, Y.&nbsp;Kim, T.&nbsp;Kim, J.-H.&nbsp;Kwak, W.&nbsp;Cho, W.&nbsp;Jeong, M.&nbsp;W.&nbsp;Kim, Y.&nbsp;Lee, H.&nbsp;Shin, H.&nbsp;E.&nbsp;Jeong, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE Journal of Solid-State Circuits, vol. 60, no. 11, Nov. 2025<span class="cites" data-doi="10.1109/jssc.2025.3556441" hidden></span></div>
-      </li>
-      <li>
-        <div class="t"><a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">An Adhesive Interposer-Based Reconfigurable Multi-Sensor Patch Interface with On-Chip Application Tunable Time-Domain Feature Extraction</a></div>
-        <div class="a">J.&nbsp;Cho*, <span class="me">Y.&nbsp;J.&nbsp;Pyeon*</span>, J.&nbsp;Yeom*, H.&nbsp;Kim*, S.&nbsp;Cho, Y.&nbsp;Kim, T.&nbsp;Kim, J.-H.&nbsp;Kwak, G.&nbsp;Choi, Y.&nbsp;Lee, H.&nbsp;Shin, H.&nbsp;E.&nbsp;Jeong, J.&nbsp;J.&nbsp;Kim</div>
-        <div class="v">IEEE ISSCC 2024, Paper 33.7 · <span class="tag">Oral · Live Demo</span><span class="cites" data-doi="10.1109/isscc49657.2024.10454293" hidden></span></div>
-      </li>
-    </ol>
-    <p class="note">*Equal contribution · ISSCC 2027 papers will be linked when published.</p>
-
-    <!-- ✏️ 인용수: 페이지가 열릴 때 OpenAlex(ORCID 기준)에서 불러옴. 실패하면 숨김 -->
-    <p class="citesum" id="citesum" hidden></p>
-    <a class="more" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ">All papers on Google Scholar&nbsp;→</a>
-
-    <h3 class="pubhead" id="patent-list">Patents</h3>
-    <ol class="pubs">
-      <li>
-        <div class="t"><a href="patents.html#p01">On-Chip AI Model for Analog Signal Analysis, the Analog Input Pseudo Ternary Weight Network (A-TNN) Computing Device</a></div>
-        <div class="v">U.S. Appl. 19/498,195 (pending) · KR 10-2885665 (granted) · JP and PCT pending</div>
-      </li>
-      <li>
-        <div class="t"><a href="patents.html#p02">Analog CNN Computing Device for Accuracy Improvement Using 1-bit Quantization</a></div>
-        <div class="v">U.S. Appl. 19/498,217 (pending) · KR 10-2924079 (granted) · PCT pending</div>
-      </li>
-    </ol>
-    <a class="more" href="patents.html">All 16 patents (9 granted in Korea, 2 pending U.S., 7 pending Korea)&nbsp;→</a>
   </section>
 
   <section id="honors" class="wrap">
@@ -384,27 +217,15 @@
 
 <script>
 (function () {
-  var ORCID = '0009-0000-4388-5468';
-  var api = 'https://api.openalex.org/';
-  function get(path) {
-    return fetch(api + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-  }
-  get('authors/https://orcid.org/' + ORCID + '?select=cited_by_count,summary_stats').then(function (a) {
-    if (typeof a.cited_by_count !== 'number') return;
-    var el = document.getElementById('citesum');
-    var h = a.summary_stats && a.summary_stats.h_index;
-    el.innerHTML = 'Cited by <b>' + a.cited_by_count + '</b>' + (h ? ' · h-index <b>' + h + '</b>' : '') +
-      ' <small>(source: <a href="https://openalex.org/">OpenAlex</a>, updated automatically)</small>';
-    el.hidden = false;
-  }).catch(function () {});
-  get('works?filter=author.orcid:' + ORCID + '&select=doi,cited_by_count&per_page=100').then(function (d) {
-    var map = {};
-    (d.results || []).forEach(function (w) { if (w.doi) map[w.doi.replace('https://doi.org/', '').toLowerCase()] = w.cited_by_count; });
-    document.querySelectorAll('.cites[data-doi]').forEach(function (s) {
-      var n = map[s.getAttribute('data-doi')];
-      if (n > 0) { s.textContent = 'Cited by ' + n; s.hidden = false; }
-    });
-  }).catch(function () {});
+  // 인용수: OpenAlex(ORCID 기준)에서 불러와 Publications 카드에 붙임. 실패하면 숨김
+  fetch('https://api.openalex.org/authors/https://orcid.org/0009-0000-4388-5468?select=cited_by_count')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (a) {
+      if (typeof a.cited_by_count !== 'number' || a.cited_by_count < 1) return;
+      var el = document.querySelector('.cites-total');
+      el.textContent = ', cited ' + a.cited_by_count + ' times';
+      el.hidden = false;
+    }).catch(function () {});
 })();
 </script>
 </body>
