@@ -32,11 +32,26 @@
 
   .chips { list-style: none; margin: clamp(20px, 4vw, 32px) 0 0; padding: 0; display: grid; gap: clamp(16px, 3vw, 24px); }
   .chip { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); scroll-margin-top: 72px; }
-  .photos { background: #101626; display: grid; gap: 2px; align-content: center; }
-  .photos figure { margin: 0; position: relative; }
-  .photos a { display: block; }
-  .photos img { display: block; width: 100%; height: auto; }
-  .photos figcaption { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(16,22,38,0.78); border-radius: 6px; padding: 2px 8px; }
+  .car { position: relative; background: #101626; display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
+  .slide > a { display: block; aspect-ratio: 4 / 3; background: #101626; }
+  .slide.fig > a { background: #fff; padding: 10px; }
+  .slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .slide figcaption { padding: 10px 14px 4px; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .slide figcaption small { display: block; margin-top: 2px; color: #AEB4C0; font-size: 12px; font-weight: 400; }
+  .slide figcaption small a { color: #7FDCDF; text-decoration: none; }
+  .slide figcaption small a:hover { text-decoration: underline; }
+  .car .nav { position: absolute; top: calc(37.5cqw - 20px); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(16,22,38,0.72); color: #fff; font: 600 20px/40px system-ui, sans-serif; cursor: pointer; padding: 0; }
+  .car .nav:hover { background: rgba(16,22,38,0.92); }
+  .car .nav:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .car .nav[disabled] { opacity: 0; pointer-events: none; }
+  .car .prev { left: 8px; } .car .next { right: 8px; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 6px 0 10px; }
+  .dots button { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5F6675; }
+  .dots button[aria-current="true"]::before { background: var(--teal); }
   .info { padding: var(--card-pad); display: flex; flex-direction: column; gap: 10px; }
   .when { font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--teal-text); }
   .info h2 { margin: 0; font-size: clamp(19px, 0.6vw + 16px, 22px); line-height: 1.25; color: var(--navy); font-weight: 600; }
@@ -80,19 +95,21 @@
 <main>
   <div class="wrap head">
     <h1>Chip Gallery</h1>
-    <p class="lede">Die photos of the chips I designed, 2022–2026, in TSMC 180&nbsp;nm and Samsung 80&nbsp;nm. Click a photo to open it at full size.</p>
+    <p class="lede">Die photos and key paper figures of the chips I designed, 2022–2026, in TSMC 180&nbsp;nm and Samsung 80&nbsp;nm. Swipe or use the arrows to see the figures; click an image to open it at full size.</p>
     <div class="legend">
       <span><i class="mine" aria-hidden="true"></i>Blocks I designed or architected</span>
       <span><i class="other" aria-hidden="true"></i>Other blocks on the die</span>
     </div>
 
-    <!-- ✏️ 칩 사진: img\ (원본 40_CAREER\chip_photos\annotated). 수치 근거: docs\resume_facts_261215.md -->
+    <!-- ✏️ 칩 사진: img\ (원본 40_CAREER\chip_photos\annotated). 논문 그림: img\fig\ (ISSCC 2027 두 칩은 발표 전이라 그림 없음, 2026-12-17 사용자 결정). 수치 근거: docs\resume_facts_261215.md -->
     <ol class="chips">
 
       <li class="chip" id="mmfc">
-        <div class="photos">
-          <figure><a href="img/2026_03_PCG_blocks.jpg"><img src="img/2026_03_PCG_blocks.jpg" width="1600" height="1021" loading="lazy" alt="Die photo of the 2026 revision chip with the input scheduler, CI-CSNU, analog memory and fusion-classifier CSNU blocks highlighted"></a><figcaption>Revision · Mar 2026</figcaption></figure>
-          <figure><a href="img/2025_02_EOG_blocks.jpg"><img src="img/2025_02_EOG_blocks.jpg" width="1600" height="1023" loading="lazy" alt="Die photo of the 2025 first-silicon chip with the analog AI block highlighted"></a><figcaption>First silicon · Feb 2025</figcaption></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2026_03_PCG_blocks.jpg"><img src="img/2026_03_PCG_blocks.jpg" width="1600" height="1021" loading="lazy" alt="Die photo of the 2026 revision chip with the input scheduler, CI-CSNU, analog memory and fusion-classifier CSNU blocks highlighted"></a><figcaption>Die photo · Revision, Mar 2026</figcaption></figure>
+            <figure class="slide"><a href="img/2025_02_EOG_blocks.jpg"><img src="img/2025_02_EOG_blocks.jpg" width="1600" height="1023" loading="lazy" alt="Die photo of the 2025 first-silicon chip with the analog AI block highlighted"></a><figcaption>Die photo · First silicon, Feb 2025</figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">2025–2026 · TSMC 180&nbsp;nm</span>
@@ -110,13 +127,15 @@
       </li>
 
       <li class="chip" id="charm">
-        <div class="photos">
-          <figure><a href="img/2025_08_C3_blocks.jpg"><img src="img/2025_08_C3_blocks.jpg" width="1600" height="1063" loading="lazy" alt="Die photo of the CHARM chip with the four CHARM cores highlighted"></a></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2025_08_C3_blocks.jpg"><img src="img/2025_08_C3_blocks.jpg" width="1600" height="1063" loading="lazy" alt="Die photo of the CHARM chip with the four CHARM cores highlighted"></a><figcaption>Die photo</figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">Aug 2025 · Samsung 80&nbsp;nm</span>
-          <h2>CHARM: Charge-Domain Analog TCN Classifier</h2>
-          <p>Sleep-stage reconfigurable SoC that detects sleep stages and events from one EEG channel and triggers stimulation. Four charge-domain TCN cores do MAC, bias and SAR conversion in one cap array.</p>
+          <h2>CHARM: Charge-Domain Multi-Layer Convolution FEx + Classifier</h2>
+          <p>Sleep-stage reconfigurable SoC that detects sleep stages and events from one EEG channel and triggers stimulation. Four charge-domain CHARM cores do MAC, bias and SAR conversion in one cap array.</p>
           <ul class="specs">
             <li><b>2.58 mm²</b><span>Active area</span></li>
             <li><b>218 nW</b><span>Overnight compute power</span></li>
@@ -129,8 +148,12 @@
       </li>
 
       <li class="chip" id="mdcnn">
-        <div class="photos">
-          <figure><a href="img/2024_01_PAT_blocks.jpg"><img src="img/2024_01_PAT_blocks.jpg" width="1600" height="1021" loading="lazy" alt="Die photo with the input scheduler and MD-CNN, analog processing layer and a-TNN/BNN blocks highlighted"></a></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2024_01_PAT_blocks.jpg"><img src="img/2024_01_PAT_blocks.jpg" width="1600" height="1021" loading="lazy" alt="Die photo with the input scheduler and MD-CNN, analog processing layer and a-TNN/BNN blocks highlighted"></a><figcaption>Die photo</figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2024_01_system.jpg"><img src="img/fig/2024_01_system.jpg" width="1524" height="1236" loading="lazy" alt="Block diagram of the multi-domain on-sensor computing chest-patch interface"></a><figcaption>Chest-patch interface with multi-domain on-sensor computing<small>© 2025 IEEE · CICC 2025, Fig. 1 · <a href="https://doi.org/10.1109/CICC63670.2025.10982934">DOI</a></small></figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2024_01_core.jpg"><img src="img/fig/2024_01_core.jpg" width="1524" height="1212" loading="lazy" alt="Schematics of the preprocessing circuits, input scheduler, MD-CNN and analog TNN/BNN classifier"></a><figcaption>Preprocessing, input scheduler, MD-CNN and analog TNN/BNN<small>© 2025 IEEE · CICC 2025, Fig. 3 · <a href="https://doi.org/10.1109/CICC63670.2025.10982934">DOI</a></small></figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">Jan 2024 · TSMC 180&nbsp;nm</span>
@@ -147,8 +170,11 @@
       </li>
 
       <li class="chip" id="sar">
-        <div class="photos">
-          <figure><a href="img/2023_04_BIO_blocks.jpg"><img src="img/2023_04_BIO_blocks.jpg" width="1412" height="1080" loading="lazy" alt="Die photo with the 12-bit SAR ADC highlighted"></a></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2023_04_BIO_blocks.jpg"><img src="img/2023_04_BIO_blocks.jpg" width="1412" height="1080" loading="lazy" alt="Die photo with the 12-bit SAR ADC highlighted"></a><figcaption>Die photo</figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2023_04_spectrum.jpg"><img src="img/fig/2023_04_spectrum.jpg" width="1419" height="809" loading="lazy" alt="Measured output spectrum of the 12-bit SAR ADC with a 10 Hz input"></a><figcaption>Measured output spectrum, 10 Hz input (SFDR ≈ 81 dB)<small>Lab measurement, Oct 2023 · unpublished</small></figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">Apr 2023 · Samsung 80&nbsp;nm</span>
@@ -164,8 +190,14 @@
       </li>
 
       <li class="chip" id="qtd">
-        <div class="photos">
-          <figure><a href="img/2023_03_GAS_blocks.jpg"><img src="img/2023_03_GAS_blocks.jpg" width="1200" height="1138" loading="lazy" alt="Die photo with the quantized time-domain CNN and SRAM and the one-shot analog BNN highlighted"></a></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2023_03_GAS_blocks.jpg"><img src="img/2023_03_GAS_blocks.jpg" width="1200" height="1138" loading="lazy" alt="Die photo with the quantized time-domain CNN and SRAM and the one-shot analog BNN highlighted"></a><figcaption>Die photo</figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2023_03_system.jpg"><img src="img/fig/2023_03_system.jpg" width="601" height="474" loading="lazy" alt="Overview of the reconfigurable environmental and healthcare multi-sensor patch interface"></a><figcaption>Reconfigurable multi-sensor patch interface<small>© 2024 IEEE · ISSCC 2024, Fig. 33.7.1 · <a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">DOI</a></small></figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2023_03_qtdcnn.jpg"><img src="img/fig/2023_03_qtdcnn.jpg" width="601" height="480" loading="lazy" alt="Schematic and timing of the analog feature extractor with the QTD-CNN"></a><figcaption>Analog feature extractor with QTD-CNN<small>© 2024 IEEE · ISSCC 2024, Fig. 33.7.2 · <a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">DOI</a></small></figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2023_03_bnn.jpg"><img src="img/fig/2023_03_bnn.jpg" width="601" height="479" loading="lazy" alt="One-shot computing analog BNN classifier and its optimization results"></a><figcaption>One-shot analog BNN and optimization results<small>© 2024 IEEE · ISSCC 2024, Fig. 33.7.3 · <a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">DOI</a></small></figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2023_03_results.jpg"><img src="img/fig/2023_03_results.jpg" width="601" height="479" loading="lazy" alt="Measured gas-event detection and MIT-BIH arrhythmia detection results"></a><figcaption>Measured gas-event and arrhythmia detection<small>© 2024 IEEE · ISSCC 2024, Fig. 33.7.5 · <a href="https://doi.org/10.1109/ISSCC49657.2024.10454293">DOI</a></small></figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">Mar 2023 · TSMC 180&nbsp;nm</span>
@@ -182,8 +214,12 @@
       </li>
 
       <li class="chip" id="roic">
-        <div class="photos">
-          <figure><a href="img/2022_07_GAS_blocks.jpg"><img src="img/2022_07_GAS_blocks.jpg" width="1000" height="1350" loading="lazy" alt="Die photo with the mid-range resistance and current readout highlighted"></a></figure>
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2022_07_GAS_blocks.jpg"><img src="img/2022_07_GAS_blocks.jpg" width="1000" height="1350" loading="lazy" alt="Die photo with the mid-range resistance and current readout highlighted"></a><figcaption>Die photo</figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2022_07_system.jpg"><img src="img/fig/2022_07_system.jpg" width="1600" height="1445" loading="lazy" alt="Architecture of the mixed-gas monitoring system with readout IC, heater buck converter and MCU"></a><figcaption>Mixed-gas monitoring system: readout IC, heater control and MCU<small>© 2024 IEEE · IEEE Sensors J. 2024, Fig. 1(b) · <a href="https://doi.org/10.1109/JSEN.2024.3374358">DOI</a></small></figcaption></figure>
+            <figure class="slide fig"><a href="img/fig/2022_07_gan.jpg"><img src="img/fig/2022_07_gan.jpg" width="1600" height="1668" loading="lazy" alt="GAN-based learning framework, training and data generation"></a><figcaption>GAN-based learning framework<small>© 2024 IEEE · IEEE Sensors J. 2024, Fig. 3 · <a href="https://doi.org/10.1109/JSEN.2024.3374358">DOI</a></small></figcaption></figure>
+          </div>
         </div>
         <div class="info">
           <span class="when">Jul 2022 · TSMC 180&nbsp;nm</span>
@@ -209,5 +245,32 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.car').forEach(function (car) {
+  var track = car.querySelector('.track'), slides = track.children, n = slides.length;
+  if (n < 2) return;
+  var prev = document.createElement('button'), next = document.createElement('button'), dots = document.createElement('div');
+  prev.className = 'nav prev'; prev.type = 'button'; prev.setAttribute('aria-label', 'Previous image'); prev.textContent = '‹';
+  next.className = 'nav next'; next.type = 'button'; next.setAttribute('aria-label', 'Next image'); next.textContent = '›';
+  dots.className = 'dots';
+  function go(i) { track.scrollTo({ left: i * track.clientWidth }); }
+  for (var i = 0; i < n; i++) (function (i) {
+    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Image ' + (i + 1) + ' of ' + n);
+    d.addEventListener('click', function () { go(i); }); dots.appendChild(d);
+  })(i);
+  car.appendChild(prev); car.appendChild(next); car.appendChild(dots);
+  function cur() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function update() {
+    var c = cur();
+    prev.disabled = c <= 0; next.disabled = c >= n - 1;
+    for (var j = 0; j < n; j++) dots.children[j].setAttribute('aria-current', j === c ? 'true' : 'false');
+  }
+  prev.addEventListener('click', function () { go(cur() - 1); });
+  next.addEventListener('click', function () { go(cur() + 1); });
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+</script>
 </body>
 </html>
