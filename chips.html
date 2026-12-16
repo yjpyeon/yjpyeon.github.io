@@ -72,6 +72,15 @@
   .pubs a { color: var(--teal-text); text-decoration: none; }
   .pubs a b { color: inherit; }
   .pubs a:hover { text-decoration: underline; }
+  .tech { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+  .tech dt { font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--navy); margin-top: 4px; }
+  .tech dd { margin: 0; font-size: 14.5px; line-height: 1.45; }
+  .tech ul { margin: 0; padding-left: 18px; }
+  .tech li { margin: 2px 0; }
+  .pats { font-size: 14px !important; color: var(--muted); }
+  .pats b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .pats a { color: var(--teal-text); text-decoration: none; }
+  .pats a:hover { text-decoration: underline; }
   .note { font-size: 14px !important; color: var(--muted); background: var(--soft); border-radius: 8px; padding: 8px 10px; }
 
   footer { margin: clamp(36px, 6vw, 56px) 0 0; border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
@@ -128,7 +137,14 @@
             <li><b>84.2% / 95.5%</b><span>Diabetes / 3-stage CKD</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> On the first silicon, architecture, software-level verification and the second-layer feature extractor. On the revision, root-caused the first-silicon failures through post-layout debugging, led the fixes and took part in layout.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>Two-layer analog 1D-CNN with differential capacitor-array MAC</li><li>Analog-memory ping-pong between layers</li><li>Sparse quantization: 13.3 kb of weights, 2.3× smaller than uniform</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>TensorFlow/Keras with TF-MOT quantization · Cadence Virtuoso, Spectre, post-layout (PEX) simulation · STM32, Keil and a MATLAB behavioral model for silicon debug</dd>
+          </dl>
           <p class="pubs"><a href="https://www.isscc.org/"><b>ISSCC 2027</b></a>, Paper 12.1 (co-first author, live demo)</p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p15">Analog Signal Analysis System and Computing Device</a></p>
         </div>
       </li>
 
@@ -149,7 +165,14 @@
             <li><b>1,398</b><span>Parameters (6 b)</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>CHARM core: a 5-b binary-weighted capacitor array (C to 16C) does the MAC, bias subtraction and SAR conversion; the comparator doubles as ReLU</li><li>Four-layer convolution feature extractor with a 256-sample receptive field</li><li>Hybrid analog/digital I/O between layers</li><li>Path, sampling rate and depth change with sleep stage; a shared extractor cuts parameters by 26.7%</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>Cadence Virtuoso, Spectre · Verilog control FSM (Vivado) · PyTorch model matched to silicon operation by operation · EEG replay from a signal generator, BLE MCU board</dd>
+          </dl>
           <p class="pubs"><a href="https://www.isscc.org/"><b>ISSCC 2027</b></a>, Paper 12.8 (first author, oral and live demo)</p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p13">Reconfigurable Analog Temporal Convolutional Neural Network Signal Processor</a> · <a href="patents.html#p11">Biopotential Feature Extraction Circuit for Sleep Stage Classification</a></p>
         </div>
       </li>
 
@@ -171,7 +194,14 @@
             <li><b>~20%</b><span>Less power, p-TNN vs BNN</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> Architecture, software-level verification and classifier design, plus a custom SRAM and the core switches.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>1-D MD-CNN feature extractor (24-32-32-16-8-4)</li><li>Analog pseudo-ternary (p-TNN) classifier, about 20% less power than BNN</li><li>Custom 4×4 SRAM with SPI write; noise margins checked across all corners</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>Python TNN training and parameter export · Cadence Virtuoso, Spectre (SRAM corner analysis) · SPI weight loading</dd>
+          </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/CICC63670.2025.10982934"><b>CICC 2025</b></a> · <a href="https://doi.org/10.1109/JSSC.2025.3642332"><b>IEEE JSSC 2026</b></a> · <a href="https://doi.org/10.1109/TCSI.2025.3547720"><b>IEEE TCSI 2025</b></a></p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p01">Analog Input Pseudo Ternary Weight Network (A-TNN) Computing Device</a> · <a href="patents.html#p04">Computing Device Using a Binary Neural Network</a></p>
         </div>
       </li>
 
@@ -191,6 +221,12 @@
             <li><b>~81 dB</b><span>Measured SFDR, 10 Hz input</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> Sole designer, from schematic and layout through board-level measurement.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>12-b split CDAC with bridge and calibration capacitors</li><li>SAR logic with clock divider (f<sub>s</sub> = CLK/64, 66 kS/s)</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>MATLAB/Simulink nonideality model · Cadence Virtuoso, Spectre, Calibre DRC/LVS/PEX · STM32CubeMX and Keil firmware, MATLAB data capture</dd>
+          </dl>
           <p class="pubs">Process IP set-up chip</p>
         </div>
       </li>
@@ -215,7 +251,14 @@
             <li><b>91% / 92%</b><span>Gas event / arrhythmia</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>Analog min-max normalization: PGA gain plus R-2R DAC offset</li><li>QTD-CNN: 1-b quantization of 3 past samples, 7-b capacitor weights, 4 channels × 30 kernels</li><li>One-shot charge-sharing BNN (30-12-2), 7× faster than counter-based</li><li>Capacitor weights loaded from on-chip SRAM</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>TensorFlow model · Cadence Virtuoso, Spectre, WaveDrom timing · OrCAD test PCB</dd>
+          </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/ISSCC49657.2024.10454293"><b>ISSCC 2024</b></a> · <a href="https://doi.org/10.1109/JSSC.2025.3556441"><b>IEEE JSSC 2025</b></a> (first author) · <a href="https://doi.org/10.1109/JSEN.2025.3586060"><b>IEEE Sensors J. 2025</b></a></p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p02">Analog CNN Computing Device Using 1-bit Quantization</a> · <a href="patents.html#p04">Computing Device Using a Binary Neural Network</a> · <a href="patents.html#p06">Data Normalization and Gas Sensing Apparatus</a></p>
         </div>
       </li>
 
@@ -236,7 +279,14 @@
             <li><b>18 bit</b><span>Incremental ADC</span></li>
           </ul>
           <p class="role"><strong>My role:</strong> Mid-range resistance readout (two-step RDAC, pseudo-differential, digital comparator): schematic, simulation, layout and test plan. Also the GAN-based software model on the MCU.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>Two-step RDAC with current DAC and 18-b incremental ADC</li><li>Pseudo-differential input with digital comparator</li><li>Three readouts split the sensor resistance range (mid-range is mine)</li><li>GAN-generated training data for mixture-gas recognition</li></ul></dd>
+            <dt>Tools</dt>
+            <dd>Cadence Virtuoso, Spectre (ADE) · GAN data model ported to the MCU</dd>
+          </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/JSEN.2024.3374358"><b>IEEE Sensors J. 2024</b></a></p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p03">Learning Data Generation for Gas Discrimination Models</a> · <a href="patents.html#p09">Environment Measurement Based on Resistance Calibration</a> · <a href="patents.html#p08">Environment Measurement with Sampling-Rate Compensation</a></p>
         </div>
       </li>
 
