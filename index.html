@@ -92,6 +92,8 @@
   .flow li b { display: block; color: var(--navy); font-weight: 600; font-size: 16px; }
   .flow li p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
   @media (min-width: 900px) { .flow li:not(:last-child)::after { content: "›"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: #fff; font: 600 15px/19px system-ui, sans-serif; text-align: center; z-index: 1; } }
+  .tools { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+  .tools b { color: var(--navy); font-weight: 600; margin-right: 6px; }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(8px, 1.6vw, 12px); }
   .skill { background: var(--soft); border-radius: 12px; padding: var(--card-pad); }
   .skill b { color: var(--navy); font-weight: 600; font-size: 16px; }
@@ -135,7 +137,7 @@
   <div class="wrap hero">
     <p class="eyebrow">Analog/Mixed-Signal IC Design &amp; SoC Architecture</p>
     <h1>You Jang Pyeon</h1>
-    <p class="lede">I design low-power mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. I own each system end to end: system architecture, analog circuits and digital RTL, layout and tape-out, then the proof-of-concept modules and systems, firmware, silicon debug and live demonstration. This work has led to three ISSCC papers as first or co-first author.</p>
+    <p class="lede">I design low-power mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. This work has led to three ISSCC papers as first or co-first author.</p>
     <p class="meta">Ph.D. Candidate, Electrical Engineering · UNIST, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab (CSDL)</a> (Advisor: Prof. Jae Joon Kim) · Cited as Y.J.&nbsp;Pyeon</p>
     <div class="status"><span class="dot" aria-hidden="true"></span>Expected Ph.D. August 2027 · Seeking full-time analog/mixed-signal IC design and SoC architecture roles in the U.S.</div>
     <div class="actions">
@@ -158,7 +160,7 @@
           <span class="big">7 tape-outs, 2022–2026</span>
           <ul>
             <li><b>CHARM</b> (ISSCC 2027): 218 nW overnight compute, 91.4% sleep-stage accuracy</li>
-            <li><b>Saliva SoC</b> (ISSCC 2027): 198.7 nJ per classification</li>
+            <li><b>Saliva SoC</b> (ISSCC 2027): diabetes and kidney-disease screening at 84.2% / 95.5% accuracy</li>
             <li>TSMC 180 nm and Samsung 80 nm</li>
           </ul>
           <span class="go">Die photos and figures&nbsp;→</span>
@@ -200,6 +202,7 @@
       <li><b>Build the chip to budget</b><p>Architecture, analog and mixed-signal circuits and digital RTL, implemented to meet that budget. Seven tape-outs in TSMC 180&nbsp;nm and Samsung 80&nbsp;nm.</p></li>
       <li><b>Bring it up and prototype</b><p>Silicon bring-up and debug, then working prototypes built around each chip, including an EEG sleep mask, wearable sensor patches and gas-sensing modules, shown in live demos at ISSCC.</p></li>
     </ol>
+    <p class="tools"><b>Tools</b> Cadence Virtuoso, Spectre, Calibre, Genus, Innovus, Xcelium · Verilog · STM32 firmware · OrCAD/Allegro</p>
   </section>
 
   <section id="honors" class="wrap">
