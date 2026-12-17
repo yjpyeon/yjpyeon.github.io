@@ -119,6 +119,36 @@
     <!-- ✏️ 칩 사진: img\ (원본 40_CAREER\chip_photos\annotated). 논문 그림: img\fig\ (ISSCC 2027 두 칩은 발표 전이라 그림 없음, 2026-12-17 사용자 결정). 수치 근거: docs\resume_facts_261215.md -->
     <ol class="chips">
 
+      <li class="chip" id="charm">
+        <div class="car" aria-roledescription="carousel" aria-label="Images">
+          <div class="track">
+            <figure class="slide"><a href="img/2025_08_C3_blocks.jpg"><img src="img/2025_08_C3_blocks.jpg" width="1600" height="1063" loading="lazy" alt="Die photo of the CHARM chip with the four CHARM cores highlighted"></a><figcaption>Die photo</figcaption></figure>
+          </div>
+        </div>
+        <div class="info">
+          <span class="when">Aug 2025 · Samsung 80&nbsp;nm</span>
+          <h2>CHARM: Charge-Domain Multi-Layer Convolution FEx + Classifier</h2>
+          <p>Sleep-stage reconfigurable SoC that detects sleep stages and events from one EEG channel and triggers stimulation. Four charge-domain CHARM cores do MAC, bias and SAR conversion in one cap array.</p>
+          <ul class="specs">
+            <li><b>2.58 mm²</b><span>Active area</span></li>
+            <li><b>218 nW</b><span>Overnight compute power</span></li>
+            <li><b>91.4%</b><span>7-h overnight accuracy</span></li>
+            <li><b>1,398</b><span>Parameters (6 b)</span></li>
+          </ul>
+          <p class="role"><strong>My role:</strong> Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
+          <dl class="tech">
+            <dt>Key techniques</dt>
+            <dd><ul><li>CHARM core: a 5-b binary-weighted capacitor array (C to 16C) does the MAC, bias subtraction and SAR conversion; the comparator doubles as ReLU</li><li>Four-layer convolution feature extractor with a 256-sample receptive field</li><li>Hybrid analog/digital I/O between layers</li><li>Path, sampling rate and depth change with sleep stage; a shared extractor cuts parameters by 26.7%</li><li>PyTorch model matched to the silicon operation by operation; Verilog control FSM</li></ul></dd>
+            <dt>Applications</dt>
+            <dd>Overnight sleep monitoring on an eye mask with a BLE MCU: sleep-stage classification (Wake, N2, N3), sleep-spindle detection and slow-wave phase-triggered stimulation, evaluated on a 7-h overnight EEG replay</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>Slow-wave phase-trigger precision 82.6%, against 70.8% for an adaptive-threshold baseline</li><li>Compute takes 0.8% of the 28.6 µW system power</li><li>Silicon matches the software model in 99.9% of operations</li></ul></dd>
+          </dl>
+          <p class="pubs"><a href="https://www.isscc.org/"><b>ISSCC 2027</b></a>, Paper 12.8 (first author, oral and live demo)</p>
+          <p class="pats"><b>Patents</b> <a href="patents.html#p13">Reconfigurable Analog Temporal Convolutional Neural Network Signal Processor</a> · <a href="patents.html#p11">Biopotential Feature Extraction Circuit for Sleep Stage Classification</a></p>
+        </div>
+      </li>
+
       <li class="chip" id="mmfc">
         <div class="car" aria-roledescription="carousel" aria-label="Images">
           <div class="track">
@@ -139,40 +169,14 @@
           <p class="role"><strong>My role:</strong> On the first silicon, architecture, software-level verification and the second-layer feature extractor. On the revision, root-caused the first-silicon failures through post-layout debugging, led the fixes and took part in layout.</p>
           <dl class="tech">
             <dt>Key techniques</dt>
-            <dd><ul><li>Two-layer analog 1D-CNN with differential capacitor-array MAC</li><li>Analog-memory ping-pong between layers</li><li>Sparse quantization: 13.3 kb of weights, 2.3× smaller than uniform</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>TensorFlow/Keras with TF-MOT quantization · Cadence Virtuoso, Spectre, post-layout (PEX) simulation · STM32, Keil and a MATLAB behavioral model for silicon debug</dd>
+            <dd><ul><li>Two-layer analog 1D-CNN with differential capacitor-array MAC</li><li>Analog-memory ping-pong between layers</li><li>Sparse quantization with TF-MOT: 13.3 kb of weights, 2.3× smaller than uniform</li></ul></dd>
+            <dt>Applications</dt>
+            <dd>Saliva-based screening for diabetes and three-stage chronic kidney disease, fusing biomarker sensors with covariates</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>Fusion beats sensor-only classification by up to 24.7 percentage points</li><li>Accuracy stays within 3% over 1.75–2.0 V, 25–95 °C and five chips without retraining</li><li>First-silicon failures root-caused and fixed in the revision</li></ul></dd>
           </dl>
           <p class="pubs"><a href="https://www.isscc.org/"><b>ISSCC 2027</b></a>, Paper 12.1 (co-first author, live demo)</p>
           <p class="pats"><b>Patents</b> <a href="patents.html#p15">Analog Signal Analysis System and Computing Device</a></p>
-        </div>
-      </li>
-
-      <li class="chip" id="charm">
-        <div class="car" aria-roledescription="carousel" aria-label="Images">
-          <div class="track">
-            <figure class="slide"><a href="img/2025_08_C3_blocks.jpg"><img src="img/2025_08_C3_blocks.jpg" width="1600" height="1063" loading="lazy" alt="Die photo of the CHARM chip with the four CHARM cores highlighted"></a><figcaption>Die photo</figcaption></figure>
-          </div>
-        </div>
-        <div class="info">
-          <span class="when">Aug 2025 · Samsung 80&nbsp;nm</span>
-          <h2>CHARM: Charge-Domain Multi-Layer Convolution FEx + Classifier</h2>
-          <p>Sleep-stage reconfigurable SoC that detects sleep stages and events from one EEG channel and triggers stimulation. Four charge-domain CHARM cores do MAC, bias and SAR conversion in one cap array.</p>
-          <ul class="specs">
-            <li><b>2.58 mm²</b><span>Active area</span></li>
-            <li><b>218 nW</b><span>Overnight compute power</span></li>
-            <li><b>91.4%</b><span>7-h overnight accuracy</span></li>
-            <li><b>1,398</b><span>Parameters (6 b)</span></li>
-          </ul>
-          <p class="role"><strong>My role:</strong> Architecture, software-level verification, circuit design, silicon verification and live demo.</p>
-          <dl class="tech">
-            <dt>Key techniques</dt>
-            <dd><ul><li>CHARM core: a 5-b binary-weighted capacitor array (C to 16C) does the MAC, bias subtraction and SAR conversion; the comparator doubles as ReLU</li><li>Four-layer convolution feature extractor with a 256-sample receptive field</li><li>Hybrid analog/digital I/O between layers</li><li>Path, sampling rate and depth change with sleep stage; a shared extractor cuts parameters by 26.7%</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>Cadence Virtuoso, Spectre · Verilog control FSM (Vivado) · PyTorch model matched to silicon operation by operation · EEG replay from a signal generator, BLE MCU board</dd>
-          </dl>
-          <p class="pubs"><a href="https://www.isscc.org/"><b>ISSCC 2027</b></a>, Paper 12.8 (first author, oral and live demo)</p>
-          <p class="pats"><b>Patents</b> <a href="patents.html#p13">Reconfigurable Analog Temporal Convolutional Neural Network Signal Processor</a> · <a href="patents.html#p11">Biopotential Feature Extraction Circuit for Sleep Stage Classification</a></p>
         </div>
       </li>
 
@@ -197,8 +201,10 @@
           <dl class="tech">
             <dt>Key techniques</dt>
             <dd><ul><li>1-D MD-CNN feature extractor (24-32-32-16-8-4)</li><li>Analog pseudo-ternary (p-TNN) classifier, about 20% less power than BNN</li><li>Custom 4×4 SRAM with SPI write; noise margins checked across all corners</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>Python TNN training and parameter export · Cadence Virtuoso, Spectre (SRAM corner analysis) · SPI weight loading</dd>
+            <dt>Applications</dt>
+            <dd>Wearable chest patch: pulse-arrival-time, arrhythmia and gas classification (89.7%, 96.8%, 92.8%), and chronic-disease screening for diabetes and liver disease</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>Moves from a single convolution layer (2023 chip) to a multi-layer 1-D CNN on chip</li><li>Pseudo-ternary classifier uses about 20% less power than the BNN</li></ul></dd>
           </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/CICC63670.2025.10982934"><b>CICC 2025</b></a> · <a href="https://doi.org/10.1109/JSSC.2025.3642332"><b>IEEE JSSC 2026</b></a> · <a href="https://doi.org/10.1109/TCSI.2025.3547720"><b>IEEE TCSI 2025</b></a></p>
           <p class="pats"><b>Patents</b> <a href="patents.html#p01">Analog Input Pseudo Ternary Weight Network (A-TNN) Computing Device</a> · <a href="patents.html#p04">Computing Device Using a Binary Neural Network</a></p>
@@ -223,9 +229,11 @@
           <p class="role"><strong>My role:</strong> Sole designer, from schematic and layout through board-level measurement.</p>
           <dl class="tech">
             <dt>Key techniques</dt>
-            <dd><ul><li>12-b split CDAC with bridge and calibration capacitors</li><li>SAR logic with clock divider (f<sub>s</sub> = CLK/64, 66 kS/s)</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>MATLAB/Simulink nonideality model · Cadence Virtuoso, Spectre, Calibre DRC/LVS/PEX · STM32CubeMX and Keil firmware, MATLAB data capture</dd>
+            <dd><ul><li>12-b split CDAC with bridge and calibration capacitors</li><li>SAR logic with clock divider (f<sub>s</sub> = CLK/64, 66 kS/s)</li><li>MATLAB/Simulink nonideality model before layout</li></ul></dd>
+            <dt>Applications</dt>
+            <dd>Bio-signal test board for the lab's first chip in the new process</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>Gave the lab a working ADC IP in the new process, measured at about 81 dB SFDR</li></ul></dd>
           </dl>
           <p class="pubs">Process IP set-up chip</p>
         </div>
@@ -254,8 +262,10 @@
           <dl class="tech">
             <dt>Key techniques</dt>
             <dd><ul><li>Analog min-max normalization: PGA gain plus R-2R DAC offset</li><li>QTD-CNN: 1-b quantization of 3 past samples, 7-b capacitor weights, 4 channels × 30 kernels</li><li>One-shot charge-sharing BNN (30-12-2), 7× faster than counter-based</li><li>Capacitor weights loaded from on-chip SRAM</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>TensorFlow model · Cadence Virtuoso, Spectre, WaveDrom timing · OrCAD test PCB</dd>
+            <dt>Applications</dt>
+            <dd>Wearable multi-sensor patch for long-term hazardous-gas event detection and ECG arrhythmia detection, shown live at ISSCC 2024</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>On-chip analog inference at 2.03 nJ and 0.4 ms per classification</li><li>Analog normalization raises mixture-gas accuracy from 81.3% to 92.8% (IEEE Sensors J. 2025)</li></ul></dd>
           </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/ISSCC49657.2024.10454293"><b>ISSCC 2024</b></a> · <a href="https://doi.org/10.1109/JSSC.2025.3556441"><b>IEEE JSSC 2025</b></a> (first author) · <a href="https://doi.org/10.1109/JSEN.2025.3586060"><b>IEEE Sensors J. 2025</b></a></p>
           <p class="pats"><b>Patents</b> <a href="patents.html#p02">Analog CNN Computing Device Using 1-bit Quantization</a> · <a href="patents.html#p04">Computing Device Using a Binary Neural Network</a> · <a href="patents.html#p06">Data Normalization and Gas Sensing Apparatus</a></p>
@@ -281,9 +291,11 @@
           <p class="role"><strong>My role:</strong> Mid-range resistance readout (two-step RDAC, pseudo-differential, digital comparator): schematic, simulation, layout and test plan. Also the GAN-based software model on the MCU.</p>
           <dl class="tech">
             <dt>Key techniques</dt>
-            <dd><ul><li>Two-step RDAC with current DAC and 18-b incremental ADC</li><li>Pseudo-differential input with digital comparator</li><li>Three readouts split the sensor resistance range (mid-range is mine)</li><li>GAN-generated training data for mixture-gas recognition</li></ul></dd>
-            <dt>Tools</dt>
-            <dd>Cadence Virtuoso, Spectre (ADE) · GAN data model ported to the MCU</dd>
+            <dd><ul><li>Two-step RDAC with current DAC and 18-b incremental ADC</li><li>Pseudo-differential input with digital comparator</li><li>Three readouts split the sensor resistance range (mid-range is mine)</li><li>GAN-generated training data for mixture-gas recognition, with the model ported to the MCU</li></ul></dd>
+            <dt>Applications</dt>
+            <dd>Edge device that recognizes NO<sub>2</sub> and CO mixtures with a heated gas-sensor array</dd>
+            <dt>Advances</dt>
+            <dd><ul><li>44% higher recognition on the NO<sub>2</sub> + CO mixture</li><li>GAN-generated training data correlates 17% better with measurements than interpolation</li></ul></dd>
           </dl>
           <p class="pubs"><a href="https://doi.org/10.1109/JSEN.2024.3374358"><b>IEEE Sensors J. 2024</b></a></p>
           <p class="pats"><b>Patents</b> <a href="patents.html#p03">Learning Data Generation for Gas Discrimination Models</a> · <a href="patents.html#p09">Environment Measurement Based on Resistance Calibration</a> · <a href="patents.html#p08">Environment Measurement with Sampling-Rate Compensation</a></p>
