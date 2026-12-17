@@ -85,6 +85,13 @@
   .box h3 { margin: 0 0 10px; font-size: 17px; color: var(--navy); font-weight: 600; }
   .box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: clamp(14px, 0.2vw + 13px, 15px); }
   .box li::marker { color: var(--teal); }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.6vw, 12px); counter-reset: step; }
+  @media (min-width: 900px) { .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .flow li { position: relative; background: var(--soft); border-radius: 12px; padding: var(--card-pad); counter-increment: step; }
+  .flow li::before { content: counter(step); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .flow li b { display: block; color: var(--navy); font-weight: 600; font-size: 16px; }
+  .flow li p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  @media (min-width: 900px) { .flow li:not(:last-child)::after { content: "›"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: #fff; font: 600 15px/19px system-ui, sans-serif; text-align: center; z-index: 1; } }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(8px, 1.6vw, 12px); }
   .skill { background: var(--soft); border-radius: 12px; padding: var(--card-pad); }
   .skill b { color: var(--navy); font-weight: 600; font-size: 16px; }
@@ -118,7 +125,7 @@
       <a href="chips.html">Chips</a>
       <a href="publications.html">Publications</a>
       <a href="patents.html">Patents</a>
-      <a href="#skills">Skills</a>
+      <a href="#skills">What I do</a>
       <a href="cv.pdf">CV</a>
     </nav>
   </div>
@@ -128,7 +135,7 @@
   <div class="wrap hero">
     <p class="eyebrow">Analog/Mixed-Signal IC Design &amp; SoC Architecture</p>
     <h1>You Jang Pyeon</h1>
-    <p class="lede">I design low-power mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. I optimize for the power of the whole system, not just the chip. I own each system end to end: system architecture, analog circuits and digital RTL, layout and tape-out, then the proof-of-concept modules and systems, firmware, silicon debug and live demonstration. This work has led to three ISSCC papers as first or co-first author.</p>
+    <p class="lede">I design low-power mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. I own each system end to end: system architecture, analog circuits and digital RTL, layout and tape-out, then the proof-of-concept modules and systems, firmware, silicon debug and live demonstration. This work has led to three ISSCC papers as first or co-first author.</p>
     <p class="meta">Ph.D. Candidate, Electrical Engineering · UNIST, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab (CSDL)</a> (Advisor: Prof. Jae Joon Kim) · Cited as Y.J.&nbsp;Pyeon</p>
     <div class="status"><span class="dot" aria-hidden="true"></span>Expected Ph.D. August 2027 · Seeking full-time analog/mixed-signal IC design and SoC architecture roles in the U.S.</div>
     <div class="actions">
@@ -197,13 +204,13 @@
   </section>
 
   <section id="skills" class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="skill"><b>Conceive a low-power system</b><p>Defined the architecture behind each chip, from sleep-stage EEG monitoring to multimodal disease screening and mixture-gas recognition, starting from the power budget of the whole device: inference on chip so only results leave over the radio, sampling rate and network depth that follow the signal, and compute kept to a small share of system power. A bit-accurate model proves each idea before silicon.</p></div>
-      <div class="skill"><b>Implement it in silicon</b><p>Analog and mixed-signal circuits (charge-domain computing, SAR ADC, sensor readouts, custom SRAM) and digital RTL through synthesis, place and route and sign-off. Seven tape-outs in TSMC 180&nbsp;nm and Samsung 80&nbsp;nm with Cadence and Siemens tools.</p></div>
-      <div class="skill"><b>Prove it on silicon</b><p>Measurement plans, post-layout and silicon debug, and model-to-silicon matching. Root-caused a failed first silicon and carried the revision to an ISSCC paper.</p></div>
-      <div class="skill"><b>Build the demo</b><p>Proof-of-concept devices around each chip, including an EEG sleep mask, wearable sensor patches and gas-sensing modules: boards, MCU firmware and BLE links, shown in live demos at ISSCC.</p></div>
-    </div>
+    <h2>What I do</h2>
+    <ol class="flow">
+      <li><b>Define the system</b><p>Wearable and multi-sensor devices that must run AI in real time on a tiny power budget, such as overnight sleep monitoring, disease screening and gas detection. I set the power, latency and accuracy targets for the whole device.</p></li>
+      <li><b>Co-design with the front end</b><p>I shape the AI processor around the signal-processing AFE: normalization, sampling rate and feature extraction sit where the signal is, so the AFE, ADC and processor share one power budget.</p></li>
+      <li><b>Build the chip to budget</b><p>Architecture, analog and mixed-signal circuits and digital RTL, implemented to meet that budget. Seven tape-outs in TSMC 180&nbsp;nm and Samsung 80&nbsp;nm.</p></li>
+      <li><b>Bring it up and prototype</b><p>Silicon bring-up and debug, then working prototypes built around each chip, including an EEG sleep mask, wearable sensor patches and gas-sensing modules, shown in live demos at ISSCC.</p></li>
+    </ol>
   </section>
 </main>
 
