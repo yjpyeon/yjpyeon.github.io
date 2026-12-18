@@ -119,6 +119,12 @@
     .intro .meta { font-size: 14px; margin-top: 8px; }
     #highlights { padding-top: 24px; }
     .card .pic { aspect-ratio: 21 / 9; }
+    .hl { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 6px; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+    .hl::-webkit-scrollbar { display: none; }
+    .hl > .card { flex: 0 0 72%; scroll-snap-align: start; }
+    .card ul { font-size: 13.5px; line-height: 1.4; gap: 3px; }
+    .card .big { font-size: 21px; }
+    .card .body { gap: 6px; }
     footer .wrap { flex-direction: column; }
   }
 </style>
