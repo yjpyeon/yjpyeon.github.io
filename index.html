@@ -52,6 +52,7 @@
   .status { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; padding: 10px 16px; border-radius: 12px; background: var(--teal-bg); color: var(--navy); font-size: clamp(15px, 0.2vw + 14px, 16px); font-weight: 500; max-width: 100%; }
   .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; margin-top: 0.5em; }
   /* 버튼: 한 줄에 n개씩 같은 너비, 덜 찬 줄은 가운데 정렬 */
+  .intro > summary { display: none; }
   .actions { --per-row: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
   .actions .btn { flex: 0 0 calc((100% - (var(--per-row) - 1) * 10px) / var(--per-row)); min-width: 0; }
   @media (max-width: 819px) { .actions { --per-row: 3; } }
@@ -108,9 +109,16 @@
   @media (max-width: 560px) {
     .brand .name { display: none; }
     .top .wrap { gap: 20px; }
-    .actions { --per-row: 2; }
-    .actions .btn.primary { flex-basis: 100%; }
-    .status { display: flex; }
+    .actions { --per-row: 3; gap: 8px; margin-top: 16px; }
+    .actions .btn.opt { display: none; }
+    .status { display: flex; margin-top: 14px; padding: 8px 12px; font-size: 14px; }
+    .hero { padding-top: 20px; padding-bottom: 4px; }
+    h1 { font-size: 30px; margin-top: 6px; }
+    .intro > summary { display: list-item; margin-top: 10px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--teal-text); }
+    .intro .lede { font-size: 16px; margin-top: 8px; }
+    .intro .meta { font-size: 14px; margin-top: 8px; }
+    #highlights { padding-top: 24px; }
+    .card .pic { aspect-ratio: 21 / 9; }
     footer .wrap { flex-direction: column; }
   }
 </style>
@@ -137,15 +145,18 @@
   <div class="wrap hero">
     <p class="eyebrow">Analog/Mixed-Signal IC Design &amp; SoC Architecture</p>
     <h1>You Jang Pyeon</h1>
-    <p class="lede">I design low-power, area-efficient mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. This work has led to three ISSCC papers as first or co-first author.</p>
-    <p class="meta">Ph.D. Candidate, Electrical Engineering · UNIST, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab (CSDL)</a> (Advisor: Prof. Jae Joon Kim) · Cited as Y.J.&nbsp;Pyeon</p>
+    <details class="intro" open>
+      <summary>About me</summary>
+      <p class="lede">I design low-power, area-efficient mixed-signal ICs: AI processors that pair charge-domain analog computing with digital control, and the data converters and sensor readouts around them, for continuous health monitoring on wearable and multi-sensor devices. This work has led to three ISSCC papers as first or co-first author.</p>
+      <p class="meta">Ph.D. Candidate, Electrical Engineering · UNIST, <a href="https://csdl.unist.ac.kr">Circuits &amp; Systems Design Lab (CSDL)</a> (Advisor: Prof. Jae Joon Kim) · Cited as Y.J.&nbsp;Pyeon</p>
+    </details>
     <div class="status"><span class="dot" aria-hidden="true"></span>Expected Ph.D. August 2027 · Seeking full-time analog/mixed-signal IC design and SoC architecture roles in the U.S.</div>
     <div class="actions">
       <a class="btn primary" href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV (PDF)</a>
       <a class="btn" href="mailto:youjangpyeon@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
       <a class="btn" href="https://www.linkedin.com/in/yjpyeon/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Google Scholar</a>
-      <a class="btn" href="https://csdl.unist.ac.kr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>CSDL Lab</a>
+      <a class="btn opt" href="https://scholar.google.com/citations?user=HWu4uF8AAAAJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Google Scholar</a>
+      <a class="btn opt" href="https://csdl.unist.ac.kr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>CSDL Lab</a>
     </div>
   </div>
 
@@ -216,6 +227,7 @@
       </ul>
     </div>
   </section>
+<script>(function () { var d = document.querySelector("details.intro"), mq = matchMedia("(max-width: 560px)"); if (!d) return; function f() { d.open = !mq.matches; } f(); if (mq.addEventListener) mq.addEventListener("change", f); })();</script>
 </main>
 
 <footer>
